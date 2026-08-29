@@ -76,7 +76,7 @@ local function ensure_deps()
   deps_added = true
   quarto.doc.add_html_dependency({
     name = "easycarousel",
-    version = "0.3.0",
+    version = "0.1.0",
     scripts = {
       "embla-carousel.umd.js",
       "embla-carousel-autoplay.umd.js",
