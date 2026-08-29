@@ -1,0 +1,42 @@
+---
+title: "easycarousel test document"
+filters:
+  - easycarousel
+  - quarto
+---
+
+Engine-free document used by CI to check the filter's HTML output.
+
+## Basic
+
+```carousel
+![First](img/one.png)
+![Second](img/two.png)
+```
+
+## Options and content slides
+
+::: {.carousel slides="2" thumbs="true" autoplay="2000" effect="scale"}
+![](img/one.png)
+
+| a | b |
+|---|---|
+| 1 | 2 |
+
+:::
+
+## Crossref
+
+See @fig-test.
+
+```{#fig-test .carousel caption="A test figure."}
+![](img/one.png)
+![](img/two.png)
+```
+
+## Compare
+
+```{.carousel compare="true"}
+![](img/one.png)
+![](img/two.png)
+```

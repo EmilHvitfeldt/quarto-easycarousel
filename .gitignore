@@ -1,4 +1,10 @@
 /.quarto/
-example.html
-example_files/
+/example.html
+/example_files/
+/example-revealjs.html
+/example-revealjs_files/
+/test.html
+/test_files/
 .claude/
+
+**/*.quarto_ipynb

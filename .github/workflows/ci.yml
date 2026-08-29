@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+
+      - name: Render test document
+        run: quarto render test.qmd --to html
+
+      - name: Check output
+        run: |
+          html=$(find . -name test.html)
+          test -n "$html"
+          grep -q "easycarousel__viewport" "$html"
+          grep -q "easycarousel__slide--content" "$html"
+          grep -q "easycarousel-compare" "$html"
+          grep -q "data-options" "$html"
+          grep -qE 'Figure&nbsp;1|Figure 1' "$html"

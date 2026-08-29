@@ -1,0 +1,5 @@
+project:
+  render:
+    - index.qmd
+    - example-revealjs.qmd
+  output-dir: docs

@@ -2,6 +2,10 @@
 title: "easycarousel examples"
 filters:
   - easycarousel
+  - quarto
+lightbox: auto
+easycarousel:
+  gap: "1rem"
 ---
 
 ## Image carousel
@@ -64,12 +68,52 @@ plot(mpg ~ hp, data = mtcars)
 plot(mpg ~ wt, data = mtcars)
 ```
 
-## Div syntax
+## Div syntax and content slides
 
-Also works as a div, if you prefer:
+In the div form each top-level block becomes a slide, so slides are not limited to images. Group multi-block slides with nested divs:
 
-::: {.carousel}
+::: {.carousel loop="false" align="start"}
 ![](img/two.png)
 
-![](img/three.png)
+| Model | RMSE | R² |
+|-------|------|-----|
+| lm    | 3.15 | 0.75 |
+| rf    | 2.42 | 0.86 |
+
+::: {}
+### A grouped slide
+
+With a paragraph of text below the heading.
 :::
+
+:::
+
+## Scroll effects
+
+`effect="scale"` (also available: `opacity`, `parallax`):
+
+```{.carousel effect="scale" slides="2" align="center" dots="false"}
+![](img/one.png)
+![](img/two.png)
+![](img/three.png)
+![](img/four.png)
+![](img/five.png)
+```
+
+## Cross-references and lightbox
+
+A carousel with an id like `#fig-gallery` and a `caption` becomes a referenceable figure, like @fig-gallery. `lightbox="true"` makes slides click-to-zoom:
+
+```{#fig-gallery .carousel caption="A carousel figure with clickable slides." lightbox="true"}
+![](img/one.png)
+![](img/two.png)
+```
+
+## Before/after comparison
+
+`compare="true"` with exactly two images gives a draggable comparison slider instead of a carousel:
+
+```{.carousel compare="true"}
+![](img/one.png)
+![](img/four.png)
+```

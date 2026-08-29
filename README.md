@@ -1,6 +1,6 @@
 # easycarousel
 
-A Quarto extension for image carousels with the easiest possible syntax. Write a fenced block of markdown images and get a Bootstrap carousel:
+A Quarto extension for carousels with the easiest possible syntax. Write a fenced block of markdown images and get a swipeable, draggable carousel:
 
 ````markdown
 ```carousel
@@ -22,6 +22,8 @@ plot(mpg ~ hp, data = mtcars)
 
 This works for any engine (R, Python, Julia): every plot the cell produces becomes a slide. Image alt text is shown as the slide caption.
 
+**[Live demo](https://emilhvitfeldt.github.io/quarto-easycarousel/)**
+
 ## Installing
 
 ```bash
@@ -37,17 +39,74 @@ Add the filter to your document or project metadata:
 ```yaml
 filters:
   - easycarousel
+  - quarto
 ```
+
+(The `quarto` entry makes easycarousel run before Quarto's own filters; it is only required for cross-reference support, plain `filters: [easycarousel]` works for everything else.)
 
 Then use any of the three syntaxes:
 
 - A fenced ```` ```carousel ```` block of markdown images (use `{.carousel key="value"}` to pass options)
 - An executable cell with `#| classes: carousel`
-- A div: `::: {.carousel}` containing images
+- A div: `::: {.carousel}`
+
+### Slides beyond images
+
+In the div form, each top-level block becomes a slide, so slides can hold tables, code blocks, or any content. Group multi-block slides with nested divs:
+
+```markdown
+::: {.carousel}
+![](plot.png)
+
+| a | b |
+|---|---|
+| 1 | 2 |
+
+::: {}
+### A grouped slide
+With text below the heading.
+:::
+
+:::
+```
+
+### Cross-references
+
+Give the block an id starting with `fig-` and a `caption`, and reference it like any figure:
+
+````markdown
+```{#fig-gallery .carousel caption="Three views of the data."}
+![](one.png)
+![](two.png)
+```
+
+As seen in @fig-gallery ...
+````
+
+### Before/after comparison
+
+`compare="true"` with exactly two images produces a draggable comparison slider instead of a carousel:
+
+````markdown
+```{.carousel compare="true"}
+![](before.png)
+![](after.png)
+```
+````
+
+### reveal.js
+
+Works in `format: revealjs` out of the box. Carousels participate in fragment navigation by default: pressing next steps through the carousel's slides before the presentation advances. Opt out per carousel with `fragment="false"`.
 
 ## Options
 
-Set options as attributes on the fenced block or div, e.g. ```` ```{.carousel autoplay="3000" fade="true"} ````:
+Set options as attributes on the fenced block or div, e.g. ```` ```{.carousel autoplay="3000" fade="true"} ````. Project- or document-wide defaults go under the `easycarousel` metadata key:
+
+```yaml
+easycarousel:
+  dots: false
+  gap: "0.5rem"
+```
 
 | Option      | Default  | Description                                                  |
 |-------------|----------|--------------------------------------------------------------|
@@ -57,18 +116,26 @@ Set options as attributes on the fenced block or div, e.g. ```` ```{.carousel au
 | `fade`      | `false`  | Crossfade between slides instead of sliding                  |
 | `loop`      | `true`   | Cycle continuously instead of stopping at the ends           |
 | `slides`    | `1`      | Number of slides visible at once                             |
+| `slides-sm` `-md` `-lg` `-xl` | unset | Slides per view from 576/768/992/1200px viewport width up |
 | `gap`       | `1rem`   | Space between slides, any CSS length                         |
 | `align`     | `center` | Snap alignment: `center`, `start`, or `end`                  |
 | `thumbs`    | `false`  | Synced, clickable thumbnail strip below the carousel         |
 | `vertical`  | `false`  | Vertical carousel; set the viewport height with `height`     |
 | `height`    | `20rem`  | Viewport height for vertical carousels                       |
 | `drag-free` | `false`  | Momentum scrolling without snapping                          |
+| `effect`    | unset    | Scroll-linked effect: `scale`, `opacity`, or `parallax`      |
 | `lazy`      | `false`  | Add `loading="lazy"` to slide images                         |
+| `lightbox`  | `false`  | Slide images open in Quarto's lightbox                       |
+| `caption`   | unset    | Figure caption (enables crossrefs with a `#fig-` id)         |
+| `compare`   | `false`  | Before/after slider (requires exactly two images)            |
+| `fragment`  | reveal.js: `true` | Step through slides as reveal.js fragments          |
 
-The aliases `interval`, `indicators`, `controls`, and `wrap` from easycarousel 0.1.0 still work. Slides can be dragged with the mouse or swiped on touch screens. In non-HTML formats (PDF, Word, ...) the images are simply stacked vertically.
+## Accessibility
 
-The carousel is powered by [Embla Carousel](https://www.embla-carousel.com) (MIT licensed), which is bundled with the extension (about 10 kB gzipped total), so no CDN or network access is needed at render or view time. It works in any HTML format, including reveal.js.
+Carousels are marked up as `region`/`carousel` landmarks with per-slide labels, the viewport is keyboard-focusable and responds to arrow keys, and autoplay plus scroll effects are disabled when the user prefers reduced motion.
 
-## Example
+## Details
 
-Here is the source code for a minimal example: [example.qmd](example.qmd).
+Powered by [Embla Carousel](https://www.embla-carousel.com) (MIT licensed), bundled with the extension (about 10 kB gzipped total), so no CDN or network access is needed at render or view time. In non-HTML formats (PDF, Word, ...) the slides are simply stacked vertically.
+
+The source for the demo is [index.qmd](index.qmd) and [example-revealjs.qmd](example-revealjs.qmd).

@@ -1,0 +1,264 @@
+.easycarousel {
+  position: relative;
+  margin: 1rem 0;
+}
+
+.easycarousel__viewport {
+  overflow: hidden;
+}
+
+.easycarousel__container {
+  display: flex;
+  touch-action: pan-y pinch-zoom;
+  margin-left: calc(var(--ec-gap, 1rem) * -1);
+}
+
+.easycarousel__slide {
+  position: relative;
+  flex: 0 0 calc(100% / var(--ec-slides, 1));
+  min-width: 0;
+  padding-left: var(--ec-gap, 1rem);
+}
+
+.easycarousel__slide img {
+  display: block;
+  width: 100%;
+  margin: 0;
+  object-fit: contain;
+}
+
+.easycarousel__slide p {
+  margin: 0;
+}
+
+.easycarousel__slide--content {
+  align-self: stretch;
+}
+
+.easycarousel__slide--content > * {
+  height: 100%;
+  margin: 0;
+}
+
+.easycarousel__viewport:focus-visible {
+  outline: 2px solid rgba(128, 128, 128, 0.8);
+  outline-offset: 2px;
+}
+
+/* vertical variant */
+.easycarousel--vertical .easycarousel__container {
+  flex-direction: column;
+  height: var(--ec-height, 20rem);
+  margin-left: 0;
+  margin-top: calc(var(--ec-gap, 1rem) * -1);
+}
+
+.easycarousel--vertical .easycarousel__slide {
+  flex: 0 0 calc(100% / var(--ec-slides, 1));
+  min-height: 0;
+  padding-left: 0;
+  padding-top: var(--ec-gap, 1rem);
+}
+
+.easycarousel--vertical .easycarousel__slide img {
+  height: 100%;
+}
+
+/* captions */
+.easycarousel__caption {
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  bottom: 1rem;
+  padding: 0.25rem 1rem;
+  border-radius: 0.375rem;
+  background-color: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  text-align: center;
+}
+
+/* arrows */
+.easycarousel__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0.4rem;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  cursor: pointer;
+}
+
+.easycarousel__arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.easycarousel__arrow svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.easycarousel__arrow--prev {
+  left: 0.75rem;
+}
+
+.easycarousel__arrow--next {
+  right: 0.75rem;
+}
+
+.easycarousel--vertical .easycarousel__arrow {
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+}
+
+.easycarousel--vertical .easycarousel__arrow--prev {
+  top: 0.75rem;
+}
+
+.easycarousel--vertical .easycarousel__arrow--next {
+  top: auto;
+  bottom: 0.75rem;
+}
+
+/* dots */
+.easycarousel__dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.easycarousel__dot {
+  width: 0.65rem;
+  height: 0.65rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgba(128, 128, 128, 0.45);
+  cursor: pointer;
+}
+
+.easycarousel__dot--selected {
+  background-color: rgba(128, 128, 128, 0.95);
+}
+
+/* thumbnails */
+.easycarousel__thumbs {
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+
+.easycarousel__thumbs-container {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.easycarousel__thumb {
+  flex: 0 0 6rem;
+  min-width: 0;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 0.25rem;
+  background: none;
+  cursor: pointer;
+  opacity: 0.6;
+  overflow: hidden;
+}
+
+.easycarousel__thumb--selected {
+  opacity: 1;
+  border-color: rgba(128, 128, 128, 0.9);
+}
+
+.easycarousel__thumb img {
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+
+/* parallax needs the image cropped inside the slide */
+.easycarousel__slide img[style*="translateX"] {
+  will-change: transform;
+}
+
+.easycarousel__slide {
+  overflow: hidden;
+}
+
+/* before/after comparison slider */
+.easycarousel-compare {
+  position: relative;
+  margin: 1rem 0;
+  overflow: hidden;
+  touch-action: none;
+  cursor: col-resize;
+  --ec-pos: 50%;
+}
+
+.easycarousel-compare img {
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+
+.easycarousel-compare__before p,
+.easycarousel-compare__after p {
+  margin: 0;
+}
+
+.easycarousel-compare__after {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 var(--ec-pos));
+}
+
+.easycarousel-compare__handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--ec-pos);
+  width: 2px;
+  margin-left: -1px;
+  background-color: #fff;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+}
+
+.easycarousel-compare__grip {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background-color: #fff;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+  cursor: col-resize;
+}
+
+/* reveal.js */
+.reveal .easycarousel {
+  margin: 0.5em 0;
+}
+
+.reveal .easycarousel__step {
+  display: none;
+}
+
+.reveal .easycarousel__slide img {
+  max-height: 60vh;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .easycarousel__container {
+    scroll-behavior: auto;
+  }
+}
