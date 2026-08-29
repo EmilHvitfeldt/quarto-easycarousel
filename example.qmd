@@ -6,7 +6,7 @@ filters:
 
 ## Image carousel
 
-The simplest possible syntax, a fenced block of markdown images:
+The simplest possible syntax, a fenced block of markdown images. Slides can be dragged with the mouse or swiped on touch screens:
 
 ```carousel
 ![First plot](img/one.png)
@@ -14,13 +14,41 @@ The simplest possible syntax, a fenced block of markdown images:
 ![Third plot](img/three.png)
 ```
 
-## With options
+## Multiple slides per view
 
-Autoplay every 2 seconds, crossfade, no indicators:
-
-```{.carousel interval="2000" fade="true" indicators="false"}
+```{.carousel slides="2" gap="0.5rem" align="start"}
 ![](img/one.png)
 ![](img/two.png)
+![](img/three.png)
+![](img/four.png)
+![](img/five.png)
+```
+
+## Thumbnails
+
+```{.carousel thumbs="true" dots="false"}
+![](img/one.png)
+![](img/two.png)
+![](img/three.png)
+![](img/four.png)
+![](img/five.png)
+```
+
+## Autoplay and fade
+
+Autoplay every 2 seconds, crossfade, no dots:
+
+```{.carousel autoplay="2000" fade="true" dots="false"}
+![](img/one.png)
+![](img/two.png)
+```
+
+## Vertical
+
+```{.carousel vertical="true" height="18rem" loop="false"}
+![](img/one.png)
+![](img/two.png)
+![](img/three.png)
 ```
 
 ## Executable cells

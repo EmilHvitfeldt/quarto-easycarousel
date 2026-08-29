@@ -1,15 +1,17 @@
--- easycarousel: turn simple blocks of images into a Bootstrap carousel
+-- easycarousel: turn simple blocks of images into an Embla carousel
 --
--- Two supported syntaxes:
+-- Three supported syntaxes:
 --
 -- 1. A fenced block of markdown images:
 --
---    ```{carousel}
+--    ```carousel
 --    ![](one.png)
 --    ![](two.png)
 --    ```
 --
--- 2. An executable cell whose output should become a carousel:
+--    Use `{.carousel key="value"}` to pass options.
+--
+-- 2. An executable cell whose plots should become a carousel:
 --
 --    ```{r}
 --    #| classes: carousel
@@ -17,12 +19,23 @@
 --    plot(mpg ~ hp)
 --    ```
 --
--- Options (attributes on the fenced block, e.g. ```{carousel interval="3000"}):
---   interval    ms between auto-advances; unset/absent means no autoplay
---   indicators  "false" to hide the dot indicators
---   controls    "false" to hide the prev/next arrows
---   fade        "true" for crossfade instead of slide
---   wrap        "false" to stop at the last slide instead of cycling
+-- 3. A div: ::: {.carousel}
+--
+-- Options (attributes on the fenced block or div):
+--   autoplay   ms between auto-advances; unset means no autoplay
+--   interval   alias for autoplay (kept for backwards compatibility)
+--   dots       "false" to hide the dot indicators (alias: indicators)
+--   arrows     "false" to hide the prev/next arrows (alias: controls)
+--   fade       "true" for crossfade instead of slide
+--   loop       "false" to stop at the ends instead of cycling (alias: wrap)
+--   slides     number of slides visible at once (default 1)
+--   gap        space between slides, any CSS length (default "1rem")
+--   align      snap alignment: "center" (default), "start", or "end"
+--   thumbs     "true" for a synced thumbnail strip below the carousel
+--   vertical   "true" for a vertical carousel
+--   height     viewport height, required for vertical (default "20rem")
+--   drag-free  "true" for momentum scrolling without snapping
+--   lazy       "true" to add loading="lazy" to slide images
 
 local counter = 0
 local deps_added = false
@@ -34,7 +47,13 @@ local function ensure_deps()
   deps_added = true
   quarto.doc.add_html_dependency({
     name = "easycarousel",
-    version = "0.1.0",
+    version = "0.2.0",
+    scripts = {
+      "embla-carousel.umd.js",
+      "embla-carousel-autoplay.umd.js",
+      "embla-carousel-fade.umd.js",
+      "easycarousel.js"
+    },
     stylesheets = { "easycarousel.css" }
   })
 end
@@ -56,70 +75,60 @@ local function truthy(value, default)
   return value ~= "false" and value ~= "no"
 end
 
+local function build_options(attrs)
+  local autoplay = attrs["autoplay"] or attrs["interval"]
+  return {
+    autoplay = autoplay and tonumber(autoplay) or false,
+    dots = truthy(attrs["dots"] or attrs["indicators"], true),
+    arrows = truthy(attrs["arrows"] or attrs["controls"], true),
+    fade = truthy(attrs["fade"], false),
+    loop = truthy(attrs["loop"] or attrs["wrap"], true),
+    align = attrs["align"] or "center",
+    thumbs = truthy(attrs["thumbs"], false),
+    vertical = truthy(attrs["vertical"], false),
+    dragFree = truthy(attrs["drag-free"], false)
+  }
+end
+
 local function build_carousel(images, attrs)
   counter = counter + 1
   local id = "easycarousel-" .. counter
+  local opts = build_options(attrs)
 
-  local interval = attrs["interval"]
-  local show_indicators = truthy(attrs["indicators"], true)
-  local show_controls = truthy(attrs["controls"], true)
-  local fade = truthy(attrs["fade"], false)
-  local wrap = truthy(attrs["wrap"], true)
+  local slides = tonumber(attrs["slides"]) or 1
+  local gap = attrs["gap"] or "1rem"
+  local height = attrs["height"] or "20rem"
+  local lazy = truthy(attrs["lazy"], false)
 
-  local ride = interval and ' data-bs-ride="carousel"' or ""
-  local html = {}
-
-  table.insert(html, string.format(
-    '<div id="%s" class="carousel slide easycarousel%s"%s%s>',
-    id, fade and " carousel-fade" or "", ride,
-    wrap and "" or ' data-bs-wrap="false"'))
-
-  if show_indicators and #images > 1 then
-    table.insert(html, '<div class="carousel-indicators">')
-    for i = 1, #images do
-      table.insert(html, string.format(
-        '<button type="button" data-bs-target="#%s" data-bs-slide-to="%d"%s aria-label="Slide %d"></button>',
-        id, i - 1, i == 1 and ' class="active" aria-current="true"' or "", i))
-    end
-    table.insert(html, '</div>')
+  local style = string.format("--ec-slides: %d; --ec-gap: %s;", slides, gap)
+  if opts.vertical then
+    style = style .. string.format(" --ec-height: %s;", height)
   end
 
-  table.insert(html, '<div class="carousel-inner">')
-
   local blocks = pandoc.Blocks({})
-  blocks:insert(pandoc.RawBlock("html", table.concat(html, "\n")))
+  blocks:insert(pandoc.RawBlock("html", string.format(
+    '<div id="%s" class="easycarousel%s" data-options="%s" style="%s">\n' ..
+    '<div class="easycarousel__viewport">\n<div class="easycarousel__container">',
+    id,
+    opts.vertical and " easycarousel--vertical" or "",
+    quarto.json.encode(opts):gsub('"', "&quot;"),
+    style)))
 
-  for i, img in ipairs(images) do
-    local item_interval = interval and string.format(' data-bs-interval="%s"', interval) or ""
-    blocks:insert(pandoc.RawBlock("html", string.format(
-      '<div class="carousel-item%s"%s>', i == 1 and " active" or "", item_interval)))
-    img.classes:insert("d-block")
-    img.classes:insert("w-100")
+  for _, img in ipairs(images) do
+    blocks:insert(pandoc.RawBlock("html", '<div class="easycarousel__slide">'))
+    if lazy then
+      img.attributes["loading"] = "lazy"
+    end
     local caption = pandoc.utils.stringify(img.caption)
     blocks:insert(pandoc.Plain({ img }))
     if caption ~= "" then
       blocks:insert(pandoc.RawBlock("html",
-        '<div class="carousel-caption d-none d-md-block"><p>' ..
-        caption .. '</p></div>'))
+        '<div class="easycarousel__caption">' .. caption .. '</div>'))
     end
     blocks:insert(pandoc.RawBlock("html", '</div>'))
   end
 
-  blocks:insert(pandoc.RawBlock("html", '</div>'))
-
-  if show_controls and #images > 1 then
-    blocks:insert(pandoc.RawBlock("html", string.format([[
-<button class="carousel-control-prev" type="button" data-bs-target="#%s" data-bs-slide="prev">
-  <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-  <span class="visually-hidden">Previous</span>
-</button>
-<button class="carousel-control-next" type="button" data-bs-target="#%s" data-bs-slide="next">
-  <span class="carousel-control-next-icon" aria-hidden="true"></span>
-  <span class="visually-hidden">Next</span>
-</button>]], id, id)))
-  end
-
-  blocks:insert(pandoc.RawBlock("html", '</div>'))
+  blocks:insert(pandoc.RawBlock("html", '</div>\n</div>\n</div>'))
   return blocks
 end
 
@@ -152,7 +161,7 @@ local function render(images, attrs)
 end
 
 function CodeBlock(el)
-  if not el.classes:includes("carousel") and not el.classes:includes("{carousel}") then
+  if not el.classes:includes("carousel") then
     return nil
   end
   local parsed = pandoc.read(el.text, "markdown").blocks

@@ -47,17 +47,27 @@ Then use any of the three syntaxes:
 
 ## Options
 
-Set options as attributes on the fenced block or div, e.g. ```` ```{.carousel interval="3000" fade="true"} ````:
+Set options as attributes on the fenced block or div, e.g. ```` ```{.carousel autoplay="3000" fade="true"} ````:
 
-| Option       | Default | Description                                            |
-|--------------|---------|--------------------------------------------------------|
-| `interval`   | unset   | Milliseconds between auto-advances; unset = no autoplay |
-| `indicators` | `true`  | Show the dot indicators                                |
-| `controls`   | `true`  | Show the previous/next arrows                          |
-| `fade`       | `false` | Crossfade between slides instead of sliding            |
-| `wrap`       | `true`  | Cycle continuously instead of stopping at the ends     |
+| Option      | Default  | Description                                                  |
+|-------------|----------|--------------------------------------------------------------|
+| `autoplay`  | unset    | Milliseconds between auto-advances; unset = no autoplay      |
+| `dots`      | `true`   | Show the dot indicators                                      |
+| `arrows`    | `true`   | Show the previous/next arrows                                |
+| `fade`      | `false`  | Crossfade between slides instead of sliding                  |
+| `loop`      | `true`   | Cycle continuously instead of stopping at the ends           |
+| `slides`    | `1`      | Number of slides visible at once                             |
+| `gap`       | `1rem`   | Space between slides, any CSS length                         |
+| `align`     | `center` | Snap alignment: `center`, `start`, or `end`                  |
+| `thumbs`    | `false`  | Synced, clickable thumbnail strip below the carousel         |
+| `vertical`  | `false`  | Vertical carousel; set the viewport height with `height`     |
+| `height`    | `20rem`  | Viewport height for vertical carousels                       |
+| `drag-free` | `false`  | Momentum scrolling without snapping                          |
+| `lazy`      | `false`  | Add `loading="lazy"` to slide images                         |
 
-The carousel uses the Bootstrap component already bundled with Quarto's HTML format, so no extra JavaScript is shipped. In non-HTML formats (PDF, Word, ...) the images are simply stacked vertically.
+The aliases `interval`, `indicators`, `controls`, and `wrap` from easycarousel 0.1.0 still work. Slides can be dragged with the mouse or swiped on touch screens. In non-HTML formats (PDF, Word, ...) the images are simply stacked vertically.
+
+The carousel is powered by [Embla Carousel](https://www.embla-carousel.com) (MIT licensed), which is bundled with the extension (about 10 kB gzipped total), so no CDN or network access is needed at render or view time. It works in any HTML format, including reveal.js.
 
 ## Example
 
