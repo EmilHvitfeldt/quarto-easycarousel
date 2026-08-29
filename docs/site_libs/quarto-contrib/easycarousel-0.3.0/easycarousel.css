@@ -256,6 +256,43 @@
   cursor: col-resize;
 }
 
+/* reveal.js PDF export (?print-pdf): static grid of all slides */
+.easycarousel--print .easycarousel__viewport {
+  overflow: visible;
+}
+
+.easycarousel--print .easycarousel__container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  height: auto;
+  margin: 0;
+}
+
+.easycarousel--print .easycarousel__slide {
+  padding: 0;
+}
+
+.easycarousel--print .easycarousel__container > .easycarousel__slide:only-child {
+  grid-column: span 2;
+}
+
+.reveal .easycarousel--print .easycarousel__slide img {
+  max-height: 28vh;
+}
+
+.easycarousel-compare--print {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  cursor: default;
+}
+
+.easycarousel-compare--print .easycarousel-compare__after {
+  position: static;
+  clip-path: none;
+}
+
 /* reveal.js */
 .reveal .easycarousel {
   margin: 0.5em 0;

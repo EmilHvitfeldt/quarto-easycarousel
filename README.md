@@ -98,7 +98,7 @@ As seen in @fig-gallery ...
 
 ### reveal.js
 
-Works in `format: revealjs` out of the box. Carousels participate in fragment navigation by default: pressing next steps through the carousel's slides before the presentation advances. Opt out per carousel with `fragment="false"`.
+Works in `format: revealjs` out of the box. Carousels participate in fragment navigation by default: pressing next steps through the carousel's slides before the presentation advances. Opt out per carousel with `fragment="false"`. In reveal's PDF export mode (`?print-pdf`) each carousel renders as a static grid of all its slides, so handouts don't lose content.
 
 ## Options
 

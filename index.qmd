@@ -152,6 +152,8 @@ Give the block an id starting with `fig-` and a `caption`, and reference it like
 
 Carousels work in `format: revealjs` and participate in fragment navigation by default: pressing next steps through the carousel's slides before the presentation advances. Opt out per carousel with `fragment="false"`.
 
+PDF export is handled too: in reveal's print mode (`?print-pdf`) each carousel renders as a static grid of all its slides, so exported handouts don't lose content.
+
 [View the RevealJS example](examples/revealjs.html){.btn .btn-primary} [Source](https://github.com/emilhvitfeldt/quarto-easycarousel/blob/main/examples/revealjs.qmd){.btn .btn-secondary}
 
 ![](examples/revealjs.html){width="100%" height="420" style="border: 1px solid #ccc; border-radius: 4px;"}

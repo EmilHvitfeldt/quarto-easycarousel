@@ -6,6 +6,10 @@
     window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* reveal.js PDF export (?print-pdf): show every slide in a static grid
+     instead of initializing the carousel, so handouts have all content */
+  var printMode = /print-pdf/gi.test(window.location.search);
+
   function makeButton(className, label, svgPath) {
     var btn = document.createElement("button");
     btn.type = "button";
@@ -194,6 +198,10 @@
   }
 
   function initCompare(root) {
+    if (printMode) {
+      root.classList.add("easycarousel-compare--print");
+      return;
+    }
     var handle = document.createElement("div");
     handle.className = "easycarousel-compare__handle";
     handle.innerHTML = '<div class="easycarousel-compare__grip" role="slider" tabindex="0" aria-label="Comparison position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div>';
@@ -232,6 +240,10 @@
   function init(root) {
     var viewport = root.querySelector(".easycarousel__viewport");
     if (!viewport) return;
+    if (printMode) {
+      root.classList.add("easycarousel--print");
+      return;
+    }
     var opts = JSON.parse(root.dataset.options || "{}");
 
     var plugins = [];
