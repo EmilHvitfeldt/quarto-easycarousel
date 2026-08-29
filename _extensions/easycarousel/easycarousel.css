@@ -1,0 +1,26 @@
+.easycarousel .carousel-control-prev-icon,
+.easycarousel .carousel-control-next-icon {
+  background-color: rgba(0, 0, 0, 0.35);
+  border-radius: 50%;
+  background-size: 60%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.easycarousel .carousel-indicators [data-bs-target] {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.easycarousel .carousel-caption {
+  background-color: rgba(0, 0, 0, 0.45);
+  border-radius: 0.375rem;
+  padding: 0.25rem 1rem;
+}
+
+.easycarousel .carousel-caption p {
+  margin-bottom: 0;
+}
+
+.easycarousel img {
+  object-fit: contain;
+}

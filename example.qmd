@@ -1,0 +1,47 @@
+---
+title: "easycarousel examples"
+filters:
+  - easycarousel
+---
+
+## Image carousel
+
+The simplest possible syntax, a fenced block of markdown images:
+
+```carousel
+![First plot](img/one.png)
+![Second plot](img/two.png)
+![Third plot](img/three.png)
+```
+
+## With options
+
+Autoplay every 2 seconds, crossfade, no indicators:
+
+```{.carousel interval="2000" fade="true" indicators="false"}
+![](img/one.png)
+![](img/two.png)
+```
+
+## Executable cells
+
+Add `classes: carousel` to any executable cell and every plot it
+produces becomes a slide:
+
+```{r}
+#| classes: carousel
+#| fig-height: 4
+plot(mpg ~ disp, data = mtcars)
+plot(mpg ~ hp, data = mtcars)
+plot(mpg ~ wt, data = mtcars)
+```
+
+## Div syntax
+
+Also works as a div, if you prefer:
+
+::: {.carousel}
+![](img/two.png)
+
+![](img/three.png)
+:::
