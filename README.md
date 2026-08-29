@@ -70,6 +70,8 @@ With text below the heading.
 :::
 ```
 
+This includes interactive content: OJS cells inside a carousel div hydrate normally and the carousel adapts to their size automatically.
+
 ### Cross-references
 
 Give the block an id starting with `fig-` and a `caption`, and reference it like any figure:
