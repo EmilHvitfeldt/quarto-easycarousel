@@ -140,4 +140,4 @@ Carousels are marked up as `region`/`carousel` landmarks with per-slide labels, 
 
 Powered by [Embla Carousel](https://www.embla-carousel.com) (MIT licensed), bundled with the extension (about 10 kB gzipped total), so no CDN or network access is needed at render or view time. In non-HTML formats (PDF, Word, ...) the slides are simply stacked vertically.
 
-The source for the demo is [index.qmd](index.qmd) and [example-revealjs.qmd](example-revealjs.qmd).
+Full documentation with live examples: [emilhvitfeldt.github.io/quarto-easycarousel](https://emilhvitfeldt.github.io/quarto-easycarousel/). The site source is [index.qmd](index.qmd) plus [examples/basic.qmd](examples/basic.qmd) and [examples/revealjs.qmd](examples/revealjs.qmd).

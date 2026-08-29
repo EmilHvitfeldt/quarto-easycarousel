@@ -1,0 +1,156 @@
+[
+  {
+    "objectID": "examples/revealjs.html#carousel-with-fragments",
+    "href": "examples/revealjs.html#carousel-with-fragments",
+    "title": "easycarousel in reveal.js",
+    "section": "Carousel with fragments",
+    "text": "Carousel with fragments\nPress next: the carousel steps through its slides before the presentation advances."
+  },
+  {
+    "objectID": "examples/revealjs.html#without-fragments",
+    "href": "examples/revealjs.html#without-fragments",
+    "title": "easycarousel in reveal.js",
+    "section": "Without fragments",
+    "text": "Without fragments\nfragment=\"false\" opts out; navigate the carousel with its arrows or by dragging:"
+  },
+  {
+    "objectID": "examples/revealjs.html#the-end",
+    "href": "examples/revealjs.html#the-end",
+    "title": "easycarousel in reveal.js",
+    "section": "The end",
+    "text": "The end"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "easycarousel",
+    "section": "",
+    "text": "Write a fenced block of markdown images and get a swipeable, draggable carousel. Every example on this page is live, so drag away."
+  },
+  {
+    "objectID": "index.html#installation",
+    "href": "index.html#installation",
+    "title": "easycarousel",
+    "section": "Installation",
+    "text": "Installation\nquarto add emilhvitfeldt/quarto-easycarousel\nThen add the filter to your document or project metadata:\nfilters:\n  - easycarousel\n  - quarto\n(The quarto entry makes easycarousel run before Quarto’s own filters; it is only required for cross-reference support, plain filters: [easycarousel] works for everything else.)"
+  },
+  {
+    "objectID": "index.html#three-syntaxes",
+    "href": "index.html#three-syntaxes",
+    "title": "easycarousel",
+    "section": "Three syntaxes",
+    "text": "Three syntaxes\n\nFenced block\nThe one at the top of the page: a ```carousel block of markdown images. Use {.carousel key=\"value\"} to pass options. Image alt text becomes the slide caption.\n\n\nExecutable cells\nAdd a single cell option and every plot the cell produces becomes a slide. Works with any engine: R, Python, Julia.\n```{r}\n#| classes: carousel\nplot(mpg ~ disp, data = mtcars)\nplot(mpg ~ hp, data = mtcars)\n```\n\n\nDivs\nIn the div form each top-level block becomes a slide, so slides are not limited to images: tables, code, OJS cells, or any content. Group multi-block slides with nested divs.\n::: {.carousel}\n![](img/one.png)\n\n| Model | RMSE |\n|-------|------|\n| lm    | 3.15 |\n| rf    | 2.42 |\n\n:::\n\n\n\n\n\n\n\n\n\n\nModel\nRMSE\n\n\n\n\nlm\n3.15\n\n\nrf\n2.42"
+  },
+  {
+    "objectID": "index.html#features",
+    "href": "index.html#features",
+    "title": "easycarousel",
+    "section": "Features",
+    "text": "Features\n\nMultiple slides per view\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nUse slides-sm / -md / -lg / -xl to change the count responsively by viewport width.\n\n\nThumbnails\nthumbs=\"true\" adds a synced, clickable thumbnail strip:\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAutoplay and fade\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nScroll effects\neffect=\"scale\" (also opacity and parallax):\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBefore/after comparison\ncompare=\"true\" with exactly two images gives a draggable comparison slider instead of a carousel:\n\n\n\n\n\n\n\n\n\n\nCross-references\nGive the block an id starting with fig- and a caption, and reference it like any figure, e.g. Figure 1:\n```{#fig-demo .carousel caption=\"A referenceable carousel.\"}\n![](img/one.png)\n![](img/two.png)\n```\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 1: A referenceable carousel.\n\n\n\n\n\nreveal.js with fragments\nCarousels work in format: revealjs and participate in fragment navigation by default: pressing next steps through the carousel’s slides before the presentation advances. Opt out per carousel with fragment=\"false\".\nView the RevealJS example Source"
+  },
+  {
+    "objectID": "index.html#options",
+    "href": "index.html#options",
+    "title": "easycarousel",
+    "section": "Options",
+    "text": "Options\nSet options as attributes on the fenced block or div. Project- or document-wide defaults go under the easycarousel metadata key:\neasycarousel:\n  dots: false\n  gap: \"0.5rem\"\n\n\n\n\n\n\n\n\nOption\nDefault\nDescription\n\n\n\n\nautoplay\nunset\nMilliseconds between auto-advances; unset = no autoplay\n\n\ndots\ntrue\nShow the dot indicators\n\n\narrows\ntrue\nShow the previous/next arrows\n\n\nfade\nfalse\nCrossfade between slides instead of sliding\n\n\nloop\ntrue\nCycle continuously instead of stopping at the ends\n\n\nslides\n1\nNumber of slides visible at once\n\n\nslides-sm -md -lg -xl\nunset\nSlides per view from 576/768/992/1200px viewport width up\n\n\ngap\n1rem\nSpace between slides, any CSS length\n\n\nalign\ncenter\nSnap alignment: center, start, or end\n\n\nthumbs\nfalse\nSynced, clickable thumbnail strip below the carousel\n\n\nvertical\nfalse\nVertical carousel; set the viewport height with height\n\n\nheight\n20rem\nViewport height for vertical carousels\n\n\ndrag-free\nfalse\nMomentum scrolling without snapping\n\n\neffect\nunset\nScroll-linked effect: scale, opacity, or parallax\n\n\nlazy\nfalse\nAdd loading=\"lazy\" to slide images\n\n\nlightbox\nfalse\nSlide images open in Quarto’s lightbox\n\n\ncaption\nunset\nFigure caption (enables crossrefs with a #fig- id)\n\n\ncompare\nfalse\nBefore/after slider (requires exactly two images)\n\n\nfragment\nreveal.js: true\nStep through slides as reveal.js fragments"
+  },
+  {
+    "objectID": "index.html#accessibility",
+    "href": "index.html#accessibility",
+    "title": "easycarousel",
+    "section": "Accessibility",
+    "text": "Accessibility\nCarousels are marked up as region/carousel landmarks with per-slide labels, the viewport is keyboard-focusable and responds to arrow keys, and autoplay plus scroll effects are disabled when the user prefers reduced motion."
+  },
+  {
+    "objectID": "index.html#details",
+    "href": "index.html#details",
+    "title": "easycarousel",
+    "section": "Details",
+    "text": "Details\nPowered by Embla Carousel (MIT licensed), bundled with the extension (about 10 kB gzipped total), so no CDN or network access is needed at render or view time. In non-HTML formats (PDF, Word, …) the slides are simply stacked vertically."
+  },
+  {
+    "objectID": "index.html#examples",
+    "href": "index.html#examples",
+    "title": "easycarousel",
+    "section": "Examples",
+    "text": "Examples\n\nHTML example with every feature, including executable R cells\nRevealJS example with fragment stepping"
+  },
+  {
+    "objectID": "examples/basic.html",
+    "href": "examples/basic.html",
+    "title": "HTML examples",
+    "section": "",
+    "text": "The simplest possible syntax, a fenced block of markdown images. Slides can be dragged with the mouse or swiped on touch screens:\n\n\n\n\n\nFirst plot\n\n\n\nSecond plot\n\n\n\nThird plot"
+  },
+  {
+    "objectID": "examples/basic.html#image-carousel",
+    "href": "examples/basic.html#image-carousel",
+    "title": "HTML examples",
+    "section": "",
+    "text": "The simplest possible syntax, a fenced block of markdown images. Slides can be dragged with the mouse or swiped on touch screens:\n\n\n\n\n\nFirst plot\n\n\n\nSecond plot\n\n\n\nThird plot"
+  },
+  {
+    "objectID": "examples/basic.html#multiple-slides-per-view",
+    "href": "examples/basic.html#multiple-slides-per-view",
+    "title": "HTML examples",
+    "section": "Multiple slides per view",
+    "text": "Multiple slides per view"
+  },
+  {
+    "objectID": "examples/basic.html#thumbnails",
+    "href": "examples/basic.html#thumbnails",
+    "title": "HTML examples",
+    "section": "Thumbnails",
+    "text": "Thumbnails"
+  },
+  {
+    "objectID": "examples/basic.html#autoplay-and-fade",
+    "href": "examples/basic.html#autoplay-and-fade",
+    "title": "HTML examples",
+    "section": "Autoplay and fade",
+    "text": "Autoplay and fade\nAutoplay every 2 seconds, crossfade, no dots:"
+  },
+  {
+    "objectID": "examples/basic.html#vertical",
+    "href": "examples/basic.html#vertical",
+    "title": "HTML examples",
+    "section": "Vertical",
+    "text": "Vertical"
+  },
+  {
+    "objectID": "examples/basic.html#executable-cells",
+    "href": "examples/basic.html#executable-cells",
+    "title": "HTML examples",
+    "section": "Executable cells",
+    "text": "Executable cells\nAdd classes: carousel to any executable cell and every plot it produces becomes a slide:"
+  },
+  {
+    "objectID": "examples/basic.html#div-syntax-and-content-slides",
+    "href": "examples/basic.html#div-syntax-and-content-slides",
+    "title": "HTML examples",
+    "section": "Div syntax and content slides",
+    "text": "Div syntax and content slides\nIn the div form each top-level block becomes a slide, so slides are not limited to images. Group multi-block slides with nested divs:\n\n\n\n\n\n\n\n\n\n\nModel\nRMSE\nR²\n\n\n\n\nlm\n3.15\n0.75\n\n\nrf\n2.42\n0.86\n\n\n\n\n\n\nA grouped slide\nWith a paragraph of text below the heading."
+  },
+  {
+    "objectID": "examples/basic.html#scroll-effects",
+    "href": "examples/basic.html#scroll-effects",
+    "title": "HTML examples",
+    "section": "Scroll effects",
+    "text": "Scroll effects\neffect=\"scale\" (also available: opacity, parallax):"
+  },
+  {
+    "objectID": "examples/basic.html#cross-references-and-lightbox",
+    "href": "examples/basic.html#cross-references-and-lightbox",
+    "title": "HTML examples",
+    "section": "Cross-references and lightbox",
+    "text": "Cross-references and lightbox\nA carousel with an id like #fig-gallery and a caption becomes a referenceable figure, like Figure 1. lightbox=\"true\" makes slides click-to-zoom:\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 1: A carousel figure with clickable slides."
+  },
+  {
+    "objectID": "examples/basic.html#beforeafter-comparison",
+    "href": "examples/basic.html#beforeafter-comparison",
+    "title": "HTML examples",
+    "section": "Before/after comparison",
+    "text": "Before/after comparison\ncompare=\"true\" with exactly two images gives a draggable comparison slider instead of a carousel:"
+  }
+]

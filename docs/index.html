@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>easycarousel examples</title>
+<title>easycarousel</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -23,41 +23,187 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
-<script src="index_files/libs/clipboard/clipboard.min.js"></script>
-<script src="index_files/libs/quarto-html/quarto.js" type="module"></script>
-<script src="index_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="index_files/libs/quarto-html/popper.min.js"></script>
-<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
-<script src="index_files/libs/quarto-html/anchor.min.js"></script>
-<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-46f66b053e56abd73bb6e954d61a315b.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="index_files/libs/bootstrap/bootstrap.min.js"></script>
-<link href="index_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="index_files/libs/bootstrap/bootstrap-138a6193a3bd40baf1e627da441a4734.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
-<script src="index_files/libs/quarto-contrib/easycarousel-0.3.0/embla-carousel.umd.js"></script>
-<script src="index_files/libs/quarto-contrib/easycarousel-0.3.0/embla-carousel-autoplay.umd.js"></script>
-<script src="index_files/libs/quarto-contrib/easycarousel-0.3.0/embla-carousel-fade.umd.js"></script>
-<script src="index_files/libs/quarto-contrib/easycarousel-0.3.0/easycarousel.js"></script>
-<link href="index_files/libs/quarto-contrib/easycarousel-0.3.0/easycarousel.css" rel="stylesheet">
-<script src="index_files/libs/quarto-contrib/glightbox/glightbox.min.js"></script>
-<link href="index_files/libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
-<link href="index_files/libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-46f66b053e56abd73bb6e954d61a315b.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-158031087360bce0ff56dc785ce39e06.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/easycarousel-0.3.0/embla-carousel.umd.js"></script>
+<script src="site_libs/quarto-contrib/easycarousel-0.3.0/embla-carousel-autoplay.umd.js"></script>
+<script src="site_libs/quarto-contrib/easycarousel-0.3.0/embla-carousel-fade.umd.js"></script>
+<script src="site_libs/quarto-contrib/easycarousel-0.3.0/easycarousel.js"></script>
+<link href="site_libs/quarto-contrib/easycarousel-0.3.0/easycarousel.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
 
 
 </head>
 
-<body class="fullcontent quarto-light">
+<body class="nav-fixed quarto-light">
 
-<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
-
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">easycarousel</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-examples" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Examples</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-examples">    
+        <li>
+    <a class="dropdown-item" href="./examples/basic.html">
+ <span class="dropdown-text">HTML</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./examples/revealjs.html">
+ <span class="dropdown-text">RevealJS Slides</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/emilhvitfeldt/quarto-easycarousel"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#installation" id="toc-installation" class="nav-link active" data-scroll-target="#installation">Installation</a></li>
+  <li><a href="#three-syntaxes" id="toc-three-syntaxes" class="nav-link" data-scroll-target="#three-syntaxes">Three syntaxes</a>
+  <ul class="collapse">
+  <li><a href="#fenced-block" id="toc-fenced-block" class="nav-link" data-scroll-target="#fenced-block">Fenced block</a></li>
+  <li><a href="#executable-cells" id="toc-executable-cells" class="nav-link" data-scroll-target="#executable-cells">Executable cells</a></li>
+  <li><a href="#divs" id="toc-divs" class="nav-link" data-scroll-target="#divs">Divs</a></li>
+  </ul></li>
+  <li><a href="#features" id="toc-features" class="nav-link" data-scroll-target="#features">Features</a>
+  <ul class="collapse">
+  <li><a href="#multiple-slides-per-view" id="toc-multiple-slides-per-view" class="nav-link" data-scroll-target="#multiple-slides-per-view">Multiple slides per view</a></li>
+  <li><a href="#thumbnails" id="toc-thumbnails" class="nav-link" data-scroll-target="#thumbnails">Thumbnails</a></li>
+  <li><a href="#autoplay-and-fade" id="toc-autoplay-and-fade" class="nav-link" data-scroll-target="#autoplay-and-fade">Autoplay and fade</a></li>
+  <li><a href="#scroll-effects" id="toc-scroll-effects" class="nav-link" data-scroll-target="#scroll-effects">Scroll effects</a></li>
+  <li><a href="#beforeafter-comparison" id="toc-beforeafter-comparison" class="nav-link" data-scroll-target="#beforeafter-comparison">Before/after comparison</a></li>
+  <li><a href="#cross-references" id="toc-cross-references" class="nav-link" data-scroll-target="#cross-references">Cross-references</a></li>
+  <li><a href="#reveal.js-with-fragments" id="toc-reveal.js-with-fragments" class="nav-link" data-scroll-target="#reveal.js-with-fragments">reveal.js with fragments</a></li>
+  </ul></li>
+  <li><a href="#options" id="toc-options" class="nav-link" data-scroll-target="#options">Options</a></li>
+  <li><a href="#accessibility" id="toc-accessibility" class="nav-link" data-scroll-target="#accessibility">Accessibility</a></li>
+  <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Details</a></li>
+  <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Examples</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">easycarousel examples</h1>
+<h1 class="title">easycarousel</h1>
+<p class="subtitle lead">Carousels for Quarto with the easiest possible syntax</p>
 </div>
 
 
@@ -74,175 +220,125 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="image-carousel" class="level2">
-<h2 class="anchored" data-anchor-id="image-carousel">Image carousel</h2>
-<p>The simplest possible syntax, a fenced block of markdown images. Slides can be dragged with the mouse or swiped on touch screens:</p>
-<div id="easycarousel-1" class="easycarousel" role="region" aria-roledescription="carousel" data-options="{&quot;align&quot;:&quot;center&quot;,&quot;arrows&quot;:true,&quot;autoplay&quot;:false,&quot;breakpoints&quot;:false,&quot;dots&quot;:true,&quot;dragFree&quot;:false,&quot;effect&quot;:false,&quot;fade&quot;:false,&quot;fragment&quot;:false,&quot;loop&quot;:true,&quot;slides&quot;:1,&quot;thumbs&quot;:false,&quot;vertical&quot;:false}" style="--ec-slides: 1; --ec-gap: 1rem;">
+<p>Write a fenced block of markdown images and get a swipeable, draggable carousel. Every example on this page is live, so drag away.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="in">```carousel</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="op">![](</span>img<span class="op">/</span>one<span class="op">.</span>png<span class="op">)</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="op">![](</span>img<span class="op">/</span>two<span class="op">.</span>png<span class="op">)</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="op">![](</span>img<span class="op">/</span>three<span class="op">.</span>png<span class="op">)</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="easycarousel-1" class="easycarousel" role="region" aria-roledescription="carousel" data-options="{&quot;align&quot;:&quot;center&quot;,&quot;arrows&quot;:true,&quot;autoplay&quot;:false,&quot;breakpoints&quot;:false,&quot;dots&quot;:false,&quot;dragFree&quot;:false,&quot;effect&quot;:false,&quot;fade&quot;:false,&quot;fragment&quot;:false,&quot;loop&quot;:true,&quot;slides&quot;:1,&quot;thumbs&quot;:false,&quot;vertical&quot;:false}" style="--ec-slides: 1; --ec-gap: 1rem;">
 <div class="easycarousel__viewport" tabindex="0">
 <div class="easycarousel__container">
 <div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
-<img src="img/one.png" class="img-fluid" alt="First plot">
-<div class="easycarousel__caption">First plot</div>
+<img src="img/one.png" class="img-fluid">
 </div>
 <div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
-<img src="img/two.png" class="img-fluid" alt="Second plot">
-<div class="easycarousel__caption">Second plot</div>
+<img src="img/two.png" class="img-fluid">
 </div>
 <div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
-<img src="img/three.png" class="img-fluid" alt="Third plot">
-<div class="easycarousel__caption">Third plot</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section id="multiple-slides-per-view" class="level2">
-<h2 class="anchored" data-anchor-id="multiple-slides-per-view">Multiple slides per view</h2>
-<div id="easycarousel-2" class="easycarousel" role="region" aria-roledescription="carousel" data-options="{&quot;align&quot;:&quot;start&quot;,&quot;arrows&quot;:true,&quot;autoplay&quot;:false,&quot;breakpoints&quot;:false,&quot;dots&quot;:true,&quot;dragFree&quot;:false,&quot;effect&quot;:false,&quot;fade&quot;:false,&quot;fragment&quot;:false,&quot;loop&quot;:true,&quot;slides&quot;:2,&quot;thumbs&quot;:false,&quot;vertical&quot;:false}" style="--ec-slides: 2; --ec-gap: 0.5rem;">
-<div class="easycarousel__viewport" tabindex="0">
-<div class="easycarousel__container">
-<div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 5">
-<img src="img/one.png" class="img-fluid">
-</div>
-<div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="2 of 5">
-<img src="img/two.png" class="img-fluid">
-</div>
-<div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="3 of 5">
 <img src="img/three.png" class="img-fluid">
 </div>
-<div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="4 of 5">
-<img src="img/four.png" class="img-fluid">
-</div>
-<div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="5 of 5">
-<img src="img/five.png" class="img-fluid">
 </div>
 </div>
 </div>
-</div>
+<section id="installation" class="level2">
+<h2 class="anchored" data-anchor-id="installation">Installation</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> add emilhvitfeldt/quarto-easycarousel</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Then add the filter to your document or project metadata:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">filters</span><span class="kw">:</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> easycarousel</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> quarto</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>(The <code>quarto</code> entry makes easycarousel run before Quarto’s own filters; it is only required for cross-reference support, plain <code>filters: [easycarousel]</code> works for everything else.)</p>
 </section>
-<section id="thumbnails" class="level2">
-<h2 class="anchored" data-anchor-id="thumbnails">Thumbnails</h2>
-<div id="easycarousel-3" class="easycarousel" role="region" aria-roledescription="carousel" data-options="{&quot;align&quot;:&quot;center&quot;,&quot;arrows&quot;:true,&quot;autoplay&quot;:false,&quot;breakpoints&quot;:false,&quot;dots&quot;:false,&quot;dragFree&quot;:false,&quot;effect&quot;:false,&quot;fade&quot;:false,&quot;fragment&quot;:false,&quot;loop&quot;:true,&quot;slides&quot;:1,&quot;thumbs&quot;:true,&quot;vertical&quot;:false}" style="--ec-slides: 1; --ec-gap: 1rem;">
-<div class="easycarousel__viewport" tabindex="0">
-<div class="easycarousel__container">
-<div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 5">
-<img src="img/one.png" class="img-fluid">
-</div>
-<div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="2 of 5">
-<img src="img/two.png" class="img-fluid">
-</div>
-<div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="3 of 5">
-<img src="img/three.png" class="img-fluid">
-</div>
-<div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="4 of 5">
-<img src="img/four.png" class="img-fluid">
-</div>
-<div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="5 of 5">
-<img src="img/five.png" class="img-fluid">
-</div>
-</div>
-</div>
-</div>
+<section id="three-syntaxes" class="level2">
+<h2 class="anchored" data-anchor-id="three-syntaxes">Three syntaxes</h2>
+<section id="fenced-block" class="level3">
+<h3 class="anchored" data-anchor-id="fenced-block">Fenced block</h3>
+<p>The one at the top of the page: a <code>```carousel</code> block of markdown images. Use <code>{.carousel key="value"}</code> to pass <a href="#options">options</a>. Image alt text becomes the slide caption.</p>
 </section>
-<section id="autoplay-and-fade" class="level2">
-<h2 class="anchored" data-anchor-id="autoplay-and-fade">Autoplay and fade</h2>
-<p>Autoplay every 2 seconds, crossfade, no dots:</p>
-<div id="easycarousel-4" class="easycarousel" role="region" aria-roledescription="carousel" data-options="{&quot;align&quot;:&quot;center&quot;,&quot;arrows&quot;:true,&quot;autoplay&quot;:2000,&quot;breakpoints&quot;:false,&quot;dots&quot;:false,&quot;dragFree&quot;:false,&quot;effect&quot;:false,&quot;fade&quot;:true,&quot;fragment&quot;:false,&quot;loop&quot;:true,&quot;slides&quot;:1,&quot;thumbs&quot;:false,&quot;vertical&quot;:false}" style="--ec-slides: 1; --ec-gap: 1rem;">
+<section id="executable-cells" class="level3">
+<h3 class="anchored" data-anchor-id="executable-cells">Executable cells</h3>
+<p>Add a single cell option and every plot the cell produces becomes a slide. Works with any engine: R, Python, Julia.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| classes: carousel</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(mpg <span class="sc">~</span> disp, <span class="at">data =</span> mtcars)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(mpg <span class="sc">~</span> hp, <span class="at">data =</span> mtcars)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="divs" class="level3">
+<h3 class="anchored" data-anchor-id="divs">Divs</h3>
+<p>In the div form each top-level block becomes a slide, so slides are not limited to images: tables, code, OJS cells, or any content. Group multi-block slides with nested divs.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>::: {.carousel}</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="al">![](img/one.png)</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Model <span class="pp">|</span> RMSE <span class="pp">|</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="pp">|-------|------|</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> lm    <span class="pp">|</span> 3.15 <span class="pp">|</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> rf    <span class="pp">|</span> 2.42 <span class="pp">|</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="easycarousel-2" class="easycarousel" role="region" aria-roledescription="carousel" data-options="{&quot;align&quot;:&quot;center&quot;,&quot;arrows&quot;:true,&quot;autoplay&quot;:false,&quot;breakpoints&quot;:false,&quot;dots&quot;:true,&quot;dragFree&quot;:false,&quot;effect&quot;:false,&quot;fade&quot;:false,&quot;fragment&quot;:false,&quot;loop&quot;:false,&quot;slides&quot;:1,&quot;thumbs&quot;:false,&quot;vertical&quot;:false}" style="--ec-slides: 1; --ec-gap: 1rem;">
 <div class="easycarousel__viewport" tabindex="0">
 <div class="easycarousel__container">
 <div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 2">
 <img src="img/one.png" class="img-fluid">
 </div>
-<div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="2 of 2">
-<img src="img/two.png" class="img-fluid">
-</div>
-</div>
-</div>
-</div>
-</section>
-<section id="vertical" class="level2">
-<h2 class="anchored" data-anchor-id="vertical">Vertical</h2>
-<div id="easycarousel-5" class="easycarousel easycarousel--vertical" role="region" aria-roledescription="carousel" data-options="{&quot;align&quot;:&quot;center&quot;,&quot;arrows&quot;:true,&quot;autoplay&quot;:false,&quot;breakpoints&quot;:false,&quot;dots&quot;:true,&quot;dragFree&quot;:false,&quot;effect&quot;:false,&quot;fade&quot;:false,&quot;fragment&quot;:false,&quot;loop&quot;:false,&quot;slides&quot;:1,&quot;thumbs&quot;:false,&quot;vertical&quot;:true}" style="--ec-slides: 1; --ec-gap: 1rem; --ec-height: 18rem;">
-<div class="easycarousel__viewport" tabindex="0">
-<div class="easycarousel__container">
-<div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
-<img src="img/one.png" class="img-fluid">
-</div>
-<div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
-<img src="img/two.png" class="img-fluid">
-</div>
-<div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
-<img src="img/three.png" class="img-fluid">
-</div>
-</div>
-</div>
-</div>
-</section>
-<section id="executable-cells" class="level2">
-<h2 class="anchored" data-anchor-id="executable-cells">Executable cells</h2>
-<p>Add <code>classes: carousel</code> to any executable cell and every plot it produces becomes a slide:</p>
-<div id="easycarousel-6" class="easycarousel" role="region" aria-roledescription="carousel" data-options="{&quot;align&quot;:&quot;center&quot;,&quot;arrows&quot;:true,&quot;autoplay&quot;:false,&quot;breakpoints&quot;:false,&quot;dots&quot;:true,&quot;dragFree&quot;:false,&quot;effect&quot;:false,&quot;fade&quot;:false,&quot;fragment&quot;:false,&quot;loop&quot;:true,&quot;slides&quot;:1,&quot;thumbs&quot;:false,&quot;vertical&quot;:false}" style="--ec-slides: 1; --ec-gap: 1rem;">
-<div class="easycarousel__viewport" tabindex="0">
-<div class="easycarousel__container">
-<div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
-<img src="index_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid" width="672">
-</div>
-<div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
-<img src="index_files/figure-html/unnamed-chunk-1-2.png" class="img-fluid" width="672">
-</div>
-<div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
-<img src="index_files/figure-html/unnamed-chunk-1-3.png" class="img-fluid" width="672">
-</div>
-</div>
-</div>
-</div>
-</section>
-<section id="div-syntax-and-content-slides" class="level2">
-<h2 class="anchored" data-anchor-id="div-syntax-and-content-slides">Div syntax and content slides</h2>
-<p>In the div form each top-level block becomes a slide, so slides are not limited to images. Group multi-block slides with nested divs:</p>
-<div id="easycarousel-7" class="easycarousel" role="region" aria-roledescription="carousel" data-options="{&quot;align&quot;:&quot;start&quot;,&quot;arrows&quot;:true,&quot;autoplay&quot;:false,&quot;breakpoints&quot;:false,&quot;dots&quot;:true,&quot;dragFree&quot;:false,&quot;effect&quot;:false,&quot;fade&quot;:false,&quot;fragment&quot;:false,&quot;loop&quot;:false,&quot;slides&quot;:1,&quot;thumbs&quot;:false,&quot;vertical&quot;:false}" style="--ec-slides: 1; --ec-gap: 1rem;">
-<div class="easycarousel__viewport" tabindex="0">
-<div class="easycarousel__container">
-<div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
-<img src="img/two.png" class="img-fluid">
-</div>
-<div class="easycarousel__slide easycarousel__slide--content" role="group" aria-roledescription="slide" aria-label="2 of 3">
+<div class="easycarousel__slide easycarousel__slide--content" role="group" aria-roledescription="slide" aria-label="2 of 2">
 <table class="caption-top table">
 <thead>
 <tr class="header">
 <th>Model</th>
 <th>RMSE</th>
-<th>R²</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>lm</td>
 <td>3.15</td>
-<td>0.75</td>
 </tr>
 <tr class="even">
 <td>rf</td>
 <td>2.42</td>
-<td>0.86</td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="easycarousel__slide easycarousel__slide--content" role="group" aria-roledescription="slide" aria-label="3 of 3">
-<section id="a-grouped-slide" class="level3">
-<h3 class="anchored" data-anchor-id="a-grouped-slide">A grouped slide</h3>
-<p>With a paragraph of text below the heading.</p>
-</section>
-</div>
 </div>
 </div>
 </div>
 </section>
-<section id="scroll-effects" class="level2">
-<h2 class="anchored" data-anchor-id="scroll-effects">Scroll effects</h2>
-<p><code>effect="scale"</code> (also available: <code>opacity</code>, <code>parallax</code>):</p>
-<div id="easycarousel-8" class="easycarousel" role="region" aria-roledescription="carousel" data-options="{&quot;align&quot;:&quot;center&quot;,&quot;arrows&quot;:true,&quot;autoplay&quot;:false,&quot;breakpoints&quot;:false,&quot;dots&quot;:false,&quot;dragFree&quot;:false,&quot;effect&quot;:&quot;scale&quot;,&quot;fade&quot;:false,&quot;fragment&quot;:false,&quot;loop&quot;:true,&quot;slides&quot;:2,&quot;thumbs&quot;:false,&quot;vertical&quot;:false}" style="--ec-slides: 2; --ec-gap: 1rem;">
+</section>
+<section id="features" class="level2">
+<h2 class="anchored" data-anchor-id="features">Features</h2>
+<section id="multiple-slides-per-view" class="level3">
+<h3 class="anchored" data-anchor-id="multiple-slides-per-view">Multiple slides per view</h3>
+<div id="easycarousel-3" class="easycarousel" role="region" aria-roledescription="carousel" data-options="{&quot;align&quot;:&quot;start&quot;,&quot;arrows&quot;:true,&quot;autoplay&quot;:false,&quot;breakpoints&quot;:false,&quot;dots&quot;:true,&quot;dragFree&quot;:false,&quot;effect&quot;:false,&quot;fade&quot;:false,&quot;fragment&quot;:false,&quot;loop&quot;:true,&quot;slides&quot;:2,&quot;thumbs&quot;:false,&quot;vertical&quot;:false}" style="--ec-slides: 2; --ec-gap: 0.5rem;">
+<div class="easycarousel__viewport" tabindex="0">
+<div class="easycarousel__container">
+<div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 5">
+<img src="img/one.png" class="img-fluid">
+</div>
+<div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="2 of 5">
+<img src="img/two.png" class="img-fluid">
+</div>
+<div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="3 of 5">
+<img src="img/three.png" class="img-fluid">
+</div>
+<div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="4 of 5">
+<img src="img/four.png" class="img-fluid">
+</div>
+<div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="5 of 5">
+<img src="img/five.png" class="img-fluid">
+</div>
+</div>
+</div>
+</div>
+<p>Use <code>slides-sm</code> / <code>-md</code> / <code>-lg</code> / <code>-xl</code> to change the count responsively by viewport width.</p>
+</section>
+<section id="thumbnails" class="level3">
+<h3 class="anchored" data-anchor-id="thumbnails">Thumbnails</h3>
+<p><code>thumbs="true"</code> adds a synced, clickable thumbnail strip:</p>
+<div id="easycarousel-4" class="easycarousel" role="region" aria-roledescription="carousel" data-options="{&quot;align&quot;:&quot;center&quot;,&quot;arrows&quot;:true,&quot;autoplay&quot;:false,&quot;breakpoints&quot;:false,&quot;dots&quot;:false,&quot;dragFree&quot;:false,&quot;effect&quot;:false,&quot;fade&quot;:false,&quot;fragment&quot;:false,&quot;loop&quot;:true,&quot;slides&quot;:1,&quot;thumbs&quot;:true,&quot;vertical&quot;:false}" style="--ec-slides: 1; --ec-gap: 1rem;">
 <div class="easycarousel__viewport" tabindex="0">
 <div class="easycarousel__container">
 <div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 5">
@@ -264,35 +360,47 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </section>
-<section id="cross-references-and-lightbox" class="level2">
-<h2 class="anchored" data-anchor-id="cross-references-and-lightbox">Cross-references and lightbox</h2>
-<p>A carousel with an id like <code>#fig-gallery</code> and a <code>caption</code> becomes a referenceable figure, like <a href="#fig-gallery" class="quarto-xref">Figure&nbsp;1</a>. <code>lightbox="true"</code> makes slides click-to-zoom:</p>
-<div id="fig-gallery" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-gallery-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div id="easycarousel-9" class="easycarousel" role="region" aria-roledescription="carousel" data-options="{&quot;align&quot;:&quot;center&quot;,&quot;arrows&quot;:true,&quot;autoplay&quot;:false,&quot;breakpoints&quot;:false,&quot;dots&quot;:true,&quot;dragFree&quot;:false,&quot;effect&quot;:false,&quot;fade&quot;:false,&quot;fragment&quot;:false,&quot;loop&quot;:true,&quot;slides&quot;:1,&quot;thumbs&quot;:false,&quot;vertical&quot;:false}" style="--ec-slides: 1; --ec-gap: 1rem;">
+<section id="autoplay-and-fade" class="level3">
+<h3 class="anchored" data-anchor-id="autoplay-and-fade">Autoplay and fade</h3>
+<div id="easycarousel-5" class="easycarousel" role="region" aria-roledescription="carousel" data-options="{&quot;align&quot;:&quot;center&quot;,&quot;arrows&quot;:true,&quot;autoplay&quot;:2000,&quot;breakpoints&quot;:false,&quot;dots&quot;:false,&quot;dragFree&quot;:false,&quot;effect&quot;:false,&quot;fade&quot;:true,&quot;fragment&quot;:false,&quot;loop&quot;:true,&quot;slides&quot;:1,&quot;thumbs&quot;:false,&quot;vertical&quot;:false}" style="--ec-slides: 1; --ec-gap: 1rem;">
 <div class="easycarousel__viewport" tabindex="0">
 <div class="easycarousel__container">
 <div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 2">
-<a href="img/one.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: A carousel figure with clickable slides."><img src="img/one.png" class="img-fluid figure-img"></a>
+<img src="img/one.png" class="img-fluid">
 </div>
 <div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="2 of 2">
-<a href="img/two.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;1: A carousel figure with clickable slides."><img src="img/two.png" class="img-fluid figure-img"></a>
+<img src="img/two.png" class="img-fluid">
 </div>
 </div>
 </div>
-</div>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gallery-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<p>Figure&nbsp;1: A carousel figure with clickable slides.</p>
-</figcaption>
-</figure>
 </div>
 </section>
-<section id="beforeafter-comparison" class="level2">
-<h2 class="anchored" data-anchor-id="beforeafter-comparison">Before/after comparison</h2>
+<section id="scroll-effects" class="level3">
+<h3 class="anchored" data-anchor-id="scroll-effects">Scroll effects</h3>
+<p><code>effect="scale"</code> (also <code>opacity</code> and <code>parallax</code>):</p>
+<div id="easycarousel-6" class="easycarousel" role="region" aria-roledescription="carousel" data-options="{&quot;align&quot;:&quot;center&quot;,&quot;arrows&quot;:true,&quot;autoplay&quot;:false,&quot;breakpoints&quot;:false,&quot;dots&quot;:false,&quot;dragFree&quot;:false,&quot;effect&quot;:&quot;scale&quot;,&quot;fade&quot;:false,&quot;fragment&quot;:false,&quot;loop&quot;:true,&quot;slides&quot;:2,&quot;thumbs&quot;:false,&quot;vertical&quot;:false}" style="--ec-slides: 2; --ec-gap: 1rem;">
+<div class="easycarousel__viewport" tabindex="0">
+<div class="easycarousel__container">
+<div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 4">
+<img src="img/one.png" class="img-fluid">
+</div>
+<div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
+<img src="img/two.png" class="img-fluid">
+</div>
+<div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
+<img src="img/three.png" class="img-fluid">
+</div>
+<div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
+<img src="img/four.png" class="img-fluid">
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="beforeafter-comparison" class="level3">
+<h3 class="anchored" data-anchor-id="beforeafter-comparison">Before/after comparison</h3>
 <p><code>compare="true"</code> with exactly two images gives a draggable comparison slider instead of a carousel:</p>
-<div id="easycarousel-10" class="easycarousel-compare" role="group" aria-roledescription="comparison slider">
+<div id="easycarousel-7" class="easycarousel-compare" role="group" aria-roledescription="comparison slider">
 <div class="easycarousel-compare__before">
 <img src="img/one.png" class="img-fluid">
 </div>
@@ -301,9 +409,179 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </section>
+<section id="cross-references" class="level3">
+<h3 class="anchored" data-anchor-id="cross-references">Cross-references</h3>
+<p>Give the block an id starting with <code>fig-</code> and a <code>caption</code>, and reference it like any figure, e.g. <a href="#fig-demo" class="quarto-xref">Figure&nbsp;1</a>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{#fig-demo .carousel caption="A referenceable carousel."}</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="in">![](img/one.png)</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="in">![](img/two.png)</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="fig-demo" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-demo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="easycarousel-8" class="easycarousel" role="region" aria-roledescription="carousel" data-options="{&quot;align&quot;:&quot;center&quot;,&quot;arrows&quot;:true,&quot;autoplay&quot;:false,&quot;breakpoints&quot;:false,&quot;dots&quot;:true,&quot;dragFree&quot;:false,&quot;effect&quot;:false,&quot;fade&quot;:false,&quot;fragment&quot;:false,&quot;loop&quot;:true,&quot;slides&quot;:1,&quot;thumbs&quot;:false,&quot;vertical&quot;:false}" style="--ec-slides: 1; --ec-gap: 1rem;">
+<div class="easycarousel__viewport" tabindex="0">
+<div class="easycarousel__container">
+<div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 2">
+<img src="img/one.png" class="img-fluid figure-img">
+</div>
+<div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="2 of 2">
+<img src="img/two.png" class="img-fluid figure-img">
+</div>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-demo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<p>Figure&nbsp;1: A referenceable carousel.</p>
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="reveal.js-with-fragments" class="level3">
+<h3 class="anchored" data-anchor-id="reveal.js-with-fragments">reveal.js with fragments</h3>
+<p>Carousels work in <code>format: revealjs</code> and participate in fragment navigation by default: pressing next steps through the carousel’s slides before the presentation advances. Opt out per carousel with <code>fragment="false"</code>.</p>
+<p><a href="examples/revealjs.html" class="btn btn-primary">View the RevealJS example</a> <a href="https://github.com/emilhvitfeldt/quarto-easycarousel/blob/main/examples/revealjs.qmd" class="btn btn-secondary">Source</a></p>
+<p><embed src="examples/revealjs.html" style="border: 1px solid #ccc; border-radius: 4px;;width:100.0%" height="420"></p>
+</section>
+</section>
+<section id="options" class="level2">
+<h2 class="anchored" data-anchor-id="options">Options</h2>
+<p>Set options as attributes on the fenced block or div. Project- or document-wide defaults go under the <code>easycarousel</code> metadata key:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">easycarousel</span><span class="kw">:</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">dots</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">gap</span><span class="kw">:</span><span class="at"> </span><span class="st">"0.5rem"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 11%">
+<col style="width: 72%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Option</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>autoplay</code></td>
+<td>unset</td>
+<td>Milliseconds between auto-advances; unset = no autoplay</td>
+</tr>
+<tr class="even">
+<td><code>dots</code></td>
+<td><code>true</code></td>
+<td>Show the dot indicators</td>
+</tr>
+<tr class="odd">
+<td><code>arrows</code></td>
+<td><code>true</code></td>
+<td>Show the previous/next arrows</td>
+</tr>
+<tr class="even">
+<td><code>fade</code></td>
+<td><code>false</code></td>
+<td>Crossfade between slides instead of sliding</td>
+</tr>
+<tr class="odd">
+<td><code>loop</code></td>
+<td><code>true</code></td>
+<td>Cycle continuously instead of stopping at the ends</td>
+</tr>
+<tr class="even">
+<td><code>slides</code></td>
+<td><code>1</code></td>
+<td>Number of slides visible at once</td>
+</tr>
+<tr class="odd">
+<td><code>slides-sm</code> <code>-md</code> <code>-lg</code> <code>-xl</code></td>
+<td>unset</td>
+<td>Slides per view from 576/768/992/1200px viewport width up</td>
+</tr>
+<tr class="even">
+<td><code>gap</code></td>
+<td><code>1rem</code></td>
+<td>Space between slides, any CSS length</td>
+</tr>
+<tr class="odd">
+<td><code>align</code></td>
+<td><code>center</code></td>
+<td>Snap alignment: <code>center</code>, <code>start</code>, or <code>end</code></td>
+</tr>
+<tr class="even">
+<td><code>thumbs</code></td>
+<td><code>false</code></td>
+<td>Synced, clickable thumbnail strip below the carousel</td>
+</tr>
+<tr class="odd">
+<td><code>vertical</code></td>
+<td><code>false</code></td>
+<td>Vertical carousel; set the viewport height with <code>height</code></td>
+</tr>
+<tr class="even">
+<td><code>height</code></td>
+<td><code>20rem</code></td>
+<td>Viewport height for vertical carousels</td>
+</tr>
+<tr class="odd">
+<td><code>drag-free</code></td>
+<td><code>false</code></td>
+<td>Momentum scrolling without snapping</td>
+</tr>
+<tr class="even">
+<td><code>effect</code></td>
+<td>unset</td>
+<td>Scroll-linked effect: <code>scale</code>, <code>opacity</code>, or <code>parallax</code></td>
+</tr>
+<tr class="odd">
+<td><code>lazy</code></td>
+<td><code>false</code></td>
+<td>Add <code>loading="lazy"</code> to slide images</td>
+</tr>
+<tr class="even">
+<td><code>lightbox</code></td>
+<td><code>false</code></td>
+<td>Slide images open in Quarto’s lightbox</td>
+</tr>
+<tr class="odd">
+<td><code>caption</code></td>
+<td>unset</td>
+<td>Figure caption (enables crossrefs with a <code>#fig-</code> id)</td>
+</tr>
+<tr class="even">
+<td><code>compare</code></td>
+<td><code>false</code></td>
+<td>Before/after slider (requires exactly two images)</td>
+</tr>
+<tr class="odd">
+<td><code>fragment</code></td>
+<td>reveal.js: <code>true</code></td>
+<td>Step through slides as reveal.js fragments</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="accessibility" class="level2">
+<h2 class="anchored" data-anchor-id="accessibility">Accessibility</h2>
+<p>Carousels are marked up as <code>region</code>/<code>carousel</code> landmarks with per-slide labels, the viewport is keyboard-focusable and responds to arrow keys, and autoplay plus scroll effects are disabled when the user prefers reduced motion.</p>
+</section>
+<section id="details" class="level2">
+<h2 class="anchored" data-anchor-id="details">Details</h2>
+<p>Powered by <a href="https://www.embla-carousel.com">Embla Carousel</a> (MIT licensed), bundled with the extension (about 10 kB gzipped total), so no CDN or network access is needed at render or view time. In non-HTML formats (PDF, Word, …) the slides are simply stacked vertically.</p>
+</section>
+<section id="examples" class="level2">
+<h2 class="anchored" data-anchor-id="examples">Examples</h2>
+<ul>
+<li><a href="examples/basic.html" class="btn btn-primary">HTML example</a> with every feature, including executable R cells</li>
+<li><a href="examples/revealjs.html" class="btn btn-primary">RevealJS example</a> with fragment stepping</li>
+</ul>
 
-</main>
-<!-- /main column -->
+
+</section>
+
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -705,38 +983,6 @@ ul.task-list li input[type="checkbox"] {
   });
   </script>
 </div> <!-- /content -->
-<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
-(function() {
-  let previousOnload = window.onload;
-  window.onload = () => {
-    if (previousOnload) {
-      previousOnload();
-    }
-    lightboxQuarto.on('slide_before_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      const href = trigger.getAttribute('href');
-      if (href !== null) {
-        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
-        if (imgEl !== null) {
-          const srcAttr = imgEl.getAttribute("src");
-          if (srcAttr && srcAttr.startsWith("data:")) {
-            slideConfig.href = srcAttr;
-          }
-        }
-      } 
-    });
-  
-    lightboxQuarto.on('slide_after_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(slideNode);
-      }
-    });
-  
-  };
-  
-})();
-          </script>
 
 
 

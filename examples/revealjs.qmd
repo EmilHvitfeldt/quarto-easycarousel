@@ -1,8 +1,6 @@
 ---
 title: "easycarousel in reveal.js"
 format: revealjs
-filters:
-  - easycarousel
 ---
 
 ## Carousel with fragments
@@ -10,9 +8,9 @@ filters:
 Press next: the carousel steps through its slides before the presentation advances.
 
 ```{.carousel dots="false"}
-![](img/one.png)
-![](img/two.png)
-![](img/three.png)
+![](../img/one.png)
+![](../img/two.png)
+![](../img/three.png)
 ```
 
 ## Without fragments
@@ -20,10 +18,10 @@ Press next: the carousel steps through its slides before the presentation advanc
 `fragment="false"` opts out; navigate the carousel with its arrows or by dragging:
 
 ```{.carousel fragment="false" slides="2"}
-![](img/one.png)
-![](img/two.png)
-![](img/three.png)
-![](img/four.png)
+![](../img/one.png)
+![](../img/two.png)
+![](../img/three.png)
+![](../img/four.png)
 ```
 
 ## The end

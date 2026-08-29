@@ -1,5 +1,32 @@
 project:
+  type: website
+  output-dir: docs
   render:
     - index.qmd
-    - example-revealjs.qmd
-  output-dir: docs
+    - examples/basic.qmd
+    - examples/revealjs.qmd
+
+website:
+  title: "easycarousel"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - text: Examples
+        menu:
+          - href: examples/basic.qmd
+            text: HTML
+          - href: examples/revealjs.qmd
+            text: RevealJS Slides
+    right:
+      - icon: github
+        href: https://github.com/emilhvitfeldt/quarto-easycarousel
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+
+filters:
+  - easycarousel
+  - quarto
