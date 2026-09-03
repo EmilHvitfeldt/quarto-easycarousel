@@ -10,14 +10,14 @@ Engine-free document used by CI to check the filter's HTML output.
 ## Basic
 
 ```carousel
-![First](img/one.png)
-![Second](img/two.png)
+![First](img/one.jpg)
+![Second](img/two.jpg)
 ```
 
 ## Options and content slides
 
 ::: {.carousel slides="2" thumbs="true" autoplay="2000" effect="scale"}
-![](img/one.png)
+![](img/one.jpg)
 
 | a | b |
 |---|---|
@@ -30,13 +30,13 @@ Engine-free document used by CI to check the filter's HTML output.
 See @fig-test.
 
 ```{#fig-test .carousel caption="A test figure."}
-![](img/one.png)
-![](img/two.png)
+![](img/one.jpg)
+![](img/two.jpg)
 ```
 
 ## Compare
 
 ```{.carousel compare="true"}
-![](img/one.png)
-![](img/two.png)
+![](img/one.jpg)
+![](img/two.jpg)
 ```

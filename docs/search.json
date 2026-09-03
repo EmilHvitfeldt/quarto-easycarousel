@@ -14,11 +14,11 @@
     "text": "Without fragments\nNavigate with arrows or by dragging:"
   },
   {
-    "objectID": "examples/revealjs.html#the-end",
-    "href": "examples/revealjs.html#the-end",
+    "objectID": "examples/revealjs.html#photo-credits",
+    "href": "examples/revealjs.html#photo-credits",
     "title": "easycarousel in reveal.js",
-    "section": "The end",
-    "text": "The end"
+    "section": "Photo credits",
+    "text": "Photo credits\nPhotos from Unsplash: Aleksandr Eremin, Lyndon Li, Jaanus Jagomägi."
   },
   {
     "objectID": "index.html",
@@ -39,21 +39,21 @@
     "href": "index.html#three-syntaxes",
     "title": "easycarousel",
     "section": "Three syntaxes",
-    "text": "Three syntaxes\n\nFenced block\nThe one at the top of the page: a ```carousel block of markdown images. Use {.carousel key=\"value\"} to pass options. Image alt text becomes the slide caption.\n\n\nExecutable cells\nAdd a single cell option and every plot the cell produces becomes a slide. Works with any engine: R, Python, Julia.\n```{r}\n#| classes: carousel\nplot(mpg ~ disp, data = mtcars)\nplot(mpg ~ hp, data = mtcars)\n```\n\n\nDivs\nIn the div form each top-level block becomes a slide, so slides are not limited to images: tables, code, OJS cells, or any content. Group multi-block slides with nested divs.\n::: {.carousel}\n![](img/one.png)\n\n| Model | RMSE |\n|-------|------|\n| lm    | 3.15 |\n| rf    | 2.42 |\n\n:::\n\n\n\n\n\n\n\n\n\n\nModel\nRMSE\n\n\n\n\nlm\n3.15\n\n\nrf\n2.42"
+    "text": "Three syntaxes\n\nFenced block\nThe one at the top of the page: a ```carousel block of markdown images. Use {.carousel key=\"value\"} to pass options. Image alt text becomes the slide caption.\n\n\nExecutable cells\nAdd a single cell option and every plot the cell produces becomes a slide. Works with any engine: R, Python, Julia.\n```{r}\n#| classes: carousel\nplot(mpg ~ disp, data = mtcars)\nplot(mpg ~ hp, data = mtcars)\n```\n\n\nDivs\nIn the div form each top-level block becomes a slide, so slides are not limited to images: tables, code, OJS cells, or any content. Group multi-block slides with nested divs.\n::: {.carousel}\n![](img/one.jpg)\n\n| Model | RMSE |\n|-------|------|\n| lm    | 3.15 |\n| rf    | 2.42 |\n\n:::\n\n\n\n\n\n\n\n\n\n\nModel\nRMSE\n\n\n\n\nlm\n3.15\n\n\nrf\n2.42"
   },
   {
     "objectID": "index.html#features",
     "href": "index.html#features",
     "title": "easycarousel",
     "section": "Features",
-    "text": "Features\n\nMultiple slides per view\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nUse slides-sm / -md / -lg / -xl to change the count responsively by viewport width.\n\n\nThumbnails\nthumbs=\"true\" adds a synced, clickable thumbnail strip:\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAutoplay and fade\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nScroll effects\neffect=\"scale\" (also opacity and parallax):\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBefore/after comparison\ncompare=\"true\" with exactly two images gives a draggable comparison slider instead of a carousel:\n\n\n\n\n\n\n\n\n\n\nCross-references\nGive the block an id starting with fig- and a caption, and reference it like any figure, e.g. Figure 1:\n```{#fig-demo .carousel caption=\"A referenceable carousel.\"}\n![](img/one.png)\n![](img/two.png)\n```\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 1: A referenceable carousel.\n\n\n\n\n\nreveal.js with fragments\nCarousels work in format: revealjs and participate in fragment navigation by default: pressing next steps through the carousel’s slides before the presentation advances. Opt out per carousel with fragment=\"false\".\nPDF export is handled too: in reveal’s print mode (?print-pdf) each carousel renders as a static grid of all its slides, so exported handouts don’t lose content.\nView the RevealJS example Source"
+    "text": "Features\n\nMultiple slides per view\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nUse slides-sm / -md / -lg / -xl to change the count responsively by viewport width.\n\n\nThumbnails\nthumbs=\"true\" adds a synced, clickable thumbnail strip:\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAutoplay and fade\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nScroll effects\neffect=\"scale\" (also opacity and parallax):\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBefore/after comparison\ncompare=\"true\" with exactly two images gives a draggable comparison slider instead of a carousel:\n\n\n\n\n\n\n\n\n\n\nCross-references\nGive the block an id starting with fig- and a caption, and reference it like any figure, e.g. Figure 1:\n```{#fig-demo .carousel caption=\"A referenceable carousel.\"}\n![](img/one.jpg)\n![](img/two.jpg)\n```\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 1: A referenceable carousel.\n\n\n\n\n\nreveal.js with fragments\nCarousels work in format: revealjs and participate in fragment navigation by default: pressing next steps through the carousel’s slides before the presentation advances. Opt out per carousel with fragment=\"false\".\nPDF export is handled too: in reveal’s print mode (?print-pdf) each carousel renders as a static grid of all its slides, so exported handouts don’t lose content.\nView the RevealJS example Source"
   },
   {
     "objectID": "index.html#options",
     "href": "index.html#options",
     "title": "easycarousel",
     "section": "Options",
-    "text": "Options\nSet options as attributes on the fenced block or div. Project- or document-wide defaults go under the easycarousel metadata key:\neasycarousel:\n  dots: false\n  gap: \"0.5rem\"\n\n\n\n\n\n\n\n\nOption\nDefault\nDescription\n\n\n\n\nautoplay\nunset\nMilliseconds between auto-advances; unset = no autoplay\n\n\ndots\ntrue\nShow the dot indicators\n\n\narrows\ntrue\nShow the previous/next arrows\n\n\nfade\nfalse\nCrossfade between slides instead of sliding\n\n\nloop\ntrue\nCycle continuously instead of stopping at the ends\n\n\nslides\n1\nNumber of slides visible at once\n\n\nslides-sm -md -lg -xl\nunset\nSlides per view from 576/768/992/1200px viewport width up\n\n\ngap\n1rem\nSpace between slides, any CSS length\n\n\nalign\ncenter\nSnap alignment: center, start, or end\n\n\nthumbs\nfalse\nSynced, clickable thumbnail strip below the carousel\n\n\nvertical\nfalse\nVertical carousel; set the viewport height with height\n\n\nheight\n20rem\nViewport height for vertical carousels\n\n\ndrag-free\nfalse\nMomentum scrolling without snapping\n\n\neffect\nunset\nScroll-linked effect: scale, opacity, or parallax\n\n\nlazy\nfalse\nAdd loading=\"lazy\" to slide images\n\n\nlightbox\nfalse\nSlide images open in Quarto’s lightbox\n\n\ncaption\nunset\nFigure caption (enables crossrefs with a #fig- id)\n\n\ncompare\nfalse\nBefore/after slider (requires exactly two images)\n\n\nfragment\nreveal.js: true\nStep through slides as reveal.js fragments"
+    "text": "Options\nSet options as attributes on the fenced block or div. Project- or document-wide defaults go under the easycarousel metadata key:\neasycarousel:\n  dots: false\n  gap: \"0.5rem\"\n\n\n\n\n\n\n\n\nOption\nDefault\nDescription\n\n\n\n\nautoplay\nunset\nMilliseconds between auto-advances; unset = no autoplay\n\n\ndots\ntrue\nShow the dot indicators\n\n\narrows\ntrue\nShow the previous/next arrows\n\n\nfade\nfalse\nCrossfade between slides instead of sliding\n\n\nloop\ntrue\nCycle continuously instead of stopping at the ends\n\n\nslides\n1\nNumber of slides visible at once\n\n\nslides-sm -md -lg -xl\nunset\nSlides per view from 576/768/992/1200px viewport width up\n\n\ngap\n1rem\nSpace between slides, any CSS length\n\n\nalign\ncenter\nSnap alignment: center, start, or end\n\n\nthumbs\nfalse\nSynced, clickable thumbnail strip below the carousel\n\n\nvertical\nfalse\nVertical carousel; set the viewport height with height\n\n\nheight\n20rem\nViewport height for vertical carousels; caps slide image height for horizontal ones\n\n\ndrag-free\nfalse\nMomentum scrolling without snapping\n\n\neffect\nunset\nScroll-linked effect: scale, opacity, or parallax\n\n\nlazy\nfalse\nAdd loading=\"lazy\" to slide images\n\n\nlightbox\nfalse\nSlide images open in Quarto’s lightbox\n\n\ncaption\nunset\nFigure caption (enables crossrefs with a #fig- id)\n\n\ncompare\nfalse\nBefore/after slider (requires exactly two images)\n\n\nfragment\nreveal.js: true\nStep through slides as reveal.js fragments"
   },
   {
     "objectID": "index.html#accessibility",
@@ -75,6 +75,13 @@
     "title": "easycarousel",
     "section": "Examples",
     "text": "Examples\n\nHTML example with every feature, including executable R cells\nRevealJS example with fragment stepping"
+  },
+  {
+    "objectID": "index.html#photo-credits",
+    "href": "index.html#photo-credits",
+    "title": "easycarousel",
+    "section": "Photo credits",
+    "text": "Photo credits\nExample photos are from Unsplash:\n\nAleksandr Eremin – yellow sunflowers during daytime\nLyndon Li – shallow focus photography of orange leafed tree during daytime\nJaanus Jagomägi – aerial view of snow covered trees"
   },
   {
     "objectID": "examples/basic.html",
@@ -152,5 +159,12 @@
     "title": "HTML examples",
     "section": "Before/after comparison",
     "text": "Before/after comparison\ncompare=\"true\" with exactly two images gives a draggable comparison slider instead of a carousel:"
+  },
+  {
+    "objectID": "examples/basic.html#photo-credits",
+    "href": "examples/basic.html#photo-credits",
+    "title": "HTML examples",
+    "section": "Photo credits",
+    "text": "Photo credits\nPhotos from Unsplash: Aleksandr Eremin, Lyndon Li, Jaanus Jagomägi."
   }
 ]

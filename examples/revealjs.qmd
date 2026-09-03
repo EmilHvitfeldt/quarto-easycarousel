@@ -8,9 +8,9 @@ format: revealjs
 Press next to advance the carousel.
 
 ```{.carousel dots="false"}
-![](../img/one.png)
-![](../img/two.png)
-![](../img/three.png)
+![](../img/one.jpg)
+![](../img/two.jpg)
+![](../img/three.jpg)
 ```
 
 ## Without fragments
@@ -18,10 +18,12 @@ Press next to advance the carousel.
 Navigate with arrows or by dragging:
 
 ```{.carousel fragment="false" slides="2"}
-![](../img/one.png)
-![](../img/two.png)
-![](../img/three.png)
-![](../img/four.png)
+![](../img/one.jpg)
+![](../img/two.jpg)
+![](../img/three.jpg)
+![](../img/four.jpg)
 ```
 
-## The end
+## Photo credits
+
+Photos from [Unsplash](https://unsplash.com): [Aleksandr Eremin](https://unsplash.com/@notevilbird), [Lyndon Li](https://unsplash.com/@dynastywind), [Jaanus Jagomägi](https://unsplash.com/@jaanus).

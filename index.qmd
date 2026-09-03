@@ -7,16 +7,16 @@ Write a fenced block of markdown images and get a swipeable, draggable carousel.
 
 ````markdown
 ```carousel
-![](img/one.png)
-![](img/two.png)
-![](img/three.png)
+![](img/one.jpg)
+![](img/two.jpg)
+![](img/three.jpg)
 ```
 ````
 
 ```{.carousel dots="false"}
-![](img/one.png)
-![](img/two.png)
-![](img/three.png)
+![](img/one.jpg)
+![](img/two.jpg)
+![](img/three.jpg)
 ```
 
 ## Installation
@@ -59,7 +59,7 @@ In the div form each top-level block becomes a slide, so slides are not limited 
 
 ```markdown
 ::: {.carousel}
-![](img/one.png)
+![](img/one.jpg)
 
 | Model | RMSE |
 |-------|------|
@@ -70,7 +70,7 @@ In the div form each top-level block becomes a slide, so slides are not limited 
 ```
 
 ::: {.carousel loop="false"}
-![](img/one.png)
+![](img/one.jpg)
 
 | Model | RMSE |
 |-------|------|
@@ -84,11 +84,11 @@ In the div form each top-level block becomes a slide, so slides are not limited 
 ### Multiple slides per view
 
 ```{.carousel slides="2" gap="0.5rem" align="start"}
-![](img/one.png)
-![](img/two.png)
-![](img/three.png)
-![](img/four.png)
-![](img/five.png)
+![](img/one.jpg)
+![](img/two.jpg)
+![](img/three.jpg)
+![](img/four.jpg)
+![](img/five.jpg)
 ```
 
 Use `slides-sm` / `-md` / `-lg` / `-xl` to change the count responsively by viewport width.
@@ -98,18 +98,18 @@ Use `slides-sm` / `-md` / `-lg` / `-xl` to change the count responsively by view
 `thumbs="true"` adds a synced, clickable thumbnail strip:
 
 ```{.carousel thumbs="true" dots="false"}
-![](img/one.png)
-![](img/two.png)
-![](img/three.png)
-![](img/four.png)
-![](img/five.png)
+![](img/one.jpg)
+![](img/two.jpg)
+![](img/three.jpg)
+![](img/four.jpg)
+![](img/five.jpg)
 ```
 
 ### Autoplay and fade
 
 ```{.carousel autoplay="2000" fade="true" dots="false"}
-![](img/one.png)
-![](img/two.png)
+![](img/one.jpg)
+![](img/two.jpg)
 ```
 
 ### Scroll effects
@@ -117,10 +117,10 @@ Use `slides-sm` / `-md` / `-lg` / `-xl` to change the count responsively by view
 `effect="scale"` (also `opacity` and `parallax`):
 
 ```{.carousel effect="scale" slides="2" dots="false"}
-![](img/one.png)
-![](img/two.png)
-![](img/three.png)
-![](img/four.png)
+![](img/one.jpg)
+![](img/two.jpg)
+![](img/three.jpg)
+![](img/four.jpg)
 ```
 
 ### Before/after comparison
@@ -128,8 +128,8 @@ Use `slides-sm` / `-md` / `-lg` / `-xl` to change the count responsively by view
 `compare="true"` with exactly two images gives a draggable comparison slider instead of a carousel:
 
 ```{.carousel compare="true"}
-![](img/one.png)
-![](img/four.png)
+![](img/one.jpg)
+![](img/four.jpg)
 ```
 
 ### Cross-references
@@ -138,14 +138,14 @@ Give the block an id starting with `fig-` and a `caption`, and reference it like
 
 ````markdown
 ```{{#fig-demo .carousel caption="A referenceable carousel."}}
-![](img/one.png)
-![](img/two.png)
+![](img/one.jpg)
+![](img/two.jpg)
 ```
 ````
 
 ```{#fig-demo .carousel caption="A referenceable carousel."}
-![](img/one.png)
-![](img/two.png)
+![](img/one.jpg)
+![](img/two.jpg)
 ```
 
 ### reveal.js with fragments
@@ -202,3 +202,11 @@ Powered by [Embla Carousel](https://www.embla-carousel.com) (MIT licensed), bund
 
 - [HTML example](examples/basic.html){.btn .btn-primary} with every feature, including executable R cells
 - [RevealJS example](examples/revealjs.html){.btn .btn-primary} with fragment stepping
+
+## Photo credits
+
+Example photos are from [Unsplash](https://unsplash.com):
+
+- [Aleksandr Eremin](https://unsplash.com/@notevilbird) – [yellow sunflowers during daytime](https://unsplash.com/photos/yellow-sunflowers-during-daytime-QfHmrIUN9G0)
+- [Lyndon Li](https://unsplash.com/@dynastywind) – [shallow focus photography of orange leafed tree during daytime](https://unsplash.com/photos/shallow-focus-photography-of-orange-leafed-tree-during-daytime-zrT1tjnxJKQ)
+- [Jaanus Jagomägi](https://unsplash.com/@jaanus) – [aerial view of snow covered trees](https://unsplash.com/photos/aerial-view-of-snow-covered-trees-FFUPFHcp2YU)

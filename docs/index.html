@@ -194,6 +194,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#accessibility" id="toc-accessibility" class="nav-link" data-scroll-target="#accessibility">Accessibility</a></li>
   <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Details</a></li>
   <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Examples</a></li>
+  <li><a href="#photo-credits" id="toc-photo-credits" class="nav-link" data-scroll-target="#photo-credits">Photo credits</a></li>
   </ul>
 </nav>
     </div>
@@ -222,21 +223,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <p>Write a fenced block of markdown images and get a swipeable, draggable carousel. Every example on this page is live, so drag away.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="in">```carousel</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="op">![](</span>img<span class="op">/</span>one<span class="op">.</span>png<span class="op">)</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="op">![](</span>img<span class="op">/</span>two<span class="op">.</span>png<span class="op">)</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="op">![](</span>img<span class="op">/</span>three<span class="op">.</span>png<span class="op">)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="op">![](</span>img<span class="op">/</span>one<span class="op">.</span>jpg<span class="op">)</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="op">![](</span>img<span class="op">/</span>two<span class="op">.</span>jpg<span class="op">)</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="op">![](</span>img<span class="op">/</span>three<span class="op">.</span>jpg<span class="op">)</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="easycarousel-1" class="easycarousel" role="region" aria-roledescription="carousel" data-options="{&quot;align&quot;:&quot;center&quot;,&quot;arrows&quot;:true,&quot;autoplay&quot;:false,&quot;breakpoints&quot;:false,&quot;dots&quot;:false,&quot;dragFree&quot;:false,&quot;effect&quot;:false,&quot;fade&quot;:false,&quot;fragment&quot;:false,&quot;loop&quot;:true,&quot;slides&quot;:1,&quot;thumbs&quot;:false,&quot;vertical&quot;:false}" style="--ec-slides: 1; --ec-gap: 1rem;">
 <div class="easycarousel__viewport" tabindex="0">
 <div class="easycarousel__container">
 <div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
-<img src="img/one.png" class="img-fluid">
+<img src="img/one.jpg" class="img-fluid">
 </div>
 <div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
-<img src="img/two.png" class="img-fluid">
+<img src="img/two.jpg" class="img-fluid">
 </div>
 <div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
-<img src="img/three.png" class="img-fluid">
+<img src="img/three.jpg" class="img-fluid">
 </div>
 </div>
 </div>
@@ -269,7 +270,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 class="anchored" data-anchor-id="divs">Divs</h3>
 <p>In the div form each top-level block becomes a slide, so slides are not limited to images: tables, code, OJS cells, or any content. Group multi-block slides with nested divs.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>::: {.carousel}</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="al">![](img/one.png)</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="al">![](img/one.jpg)</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Model <span class="pp">|</span> RMSE <span class="pp">|</span></span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="pp">|-------|------|</span></span>
@@ -281,7 +282,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="easycarousel__viewport" tabindex="0">
 <div class="easycarousel__container">
 <div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 2">
-<img src="img/one.png" class="img-fluid">
+<img src="img/one.jpg" class="img-fluid">
 </div>
 <div class="easycarousel__slide easycarousel__slide--content" role="group" aria-roledescription="slide" aria-label="2 of 2">
 <table class="caption-top table">
@@ -316,19 +317,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="easycarousel__viewport" tabindex="0">
 <div class="easycarousel__container">
 <div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 5">
-<img src="img/one.png" class="img-fluid">
+<img src="img/one.jpg" class="img-fluid">
 </div>
 <div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="2 of 5">
-<img src="img/two.png" class="img-fluid">
+<img src="img/two.jpg" class="img-fluid">
 </div>
 <div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="3 of 5">
-<img src="img/three.png" class="img-fluid">
+<img src="img/three.jpg" class="img-fluid">
 </div>
 <div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="4 of 5">
-<img src="img/four.png" class="img-fluid">
+<img src="img/four.jpg" class="img-fluid">
 </div>
 <div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="5 of 5">
-<img src="img/five.png" class="img-fluid">
+<img src="img/five.jpg" class="img-fluid">
 </div>
 </div>
 </div>
@@ -342,19 +343,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="easycarousel__viewport" tabindex="0">
 <div class="easycarousel__container">
 <div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 5">
-<img src="img/one.png" class="img-fluid">
+<img src="img/one.jpg" class="img-fluid">
 </div>
 <div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="2 of 5">
-<img src="img/two.png" class="img-fluid">
+<img src="img/two.jpg" class="img-fluid">
 </div>
 <div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="3 of 5">
-<img src="img/three.png" class="img-fluid">
+<img src="img/three.jpg" class="img-fluid">
 </div>
 <div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="4 of 5">
-<img src="img/four.png" class="img-fluid">
+<img src="img/four.jpg" class="img-fluid">
 </div>
 <div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="5 of 5">
-<img src="img/five.png" class="img-fluid">
+<img src="img/five.jpg" class="img-fluid">
 </div>
 </div>
 </div>
@@ -366,10 +367,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="easycarousel__viewport" tabindex="0">
 <div class="easycarousel__container">
 <div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 2">
-<img src="img/one.png" class="img-fluid">
+<img src="img/one.jpg" class="img-fluid">
 </div>
 <div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="2 of 2">
-<img src="img/two.png" class="img-fluid">
+<img src="img/two.jpg" class="img-fluid">
 </div>
 </div>
 </div>
@@ -382,16 +383,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="easycarousel__viewport" tabindex="0">
 <div class="easycarousel__container">
 <div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 4">
-<img src="img/one.png" class="img-fluid">
+<img src="img/one.jpg" class="img-fluid">
 </div>
 <div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
-<img src="img/two.png" class="img-fluid">
+<img src="img/two.jpg" class="img-fluid">
 </div>
 <div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
-<img src="img/three.png" class="img-fluid">
+<img src="img/three.jpg" class="img-fluid">
 </div>
 <div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
-<img src="img/four.png" class="img-fluid">
+<img src="img/four.jpg" class="img-fluid">
 </div>
 </div>
 </div>
@@ -402,10 +403,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><code>compare="true"</code> with exactly two images gives a draggable comparison slider instead of a carousel:</p>
 <div id="easycarousel-7" class="easycarousel-compare" role="group" aria-roledescription="comparison slider">
 <div class="easycarousel-compare__before">
-<img src="img/one.png" class="img-fluid">
+<img src="img/one.jpg" class="img-fluid">
 </div>
 <div class="easycarousel-compare__after">
-<img src="img/four.png" class="img-fluid">
+<img src="img/four.jpg" class="img-fluid">
 </div>
 </div>
 </section>
@@ -413,8 +414,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 class="anchored" data-anchor-id="cross-references">Cross-references</h3>
 <p>Give the block an id starting with <code>fig-</code> and a <code>caption</code>, and reference it like any figure, e.g. <a href="#fig-demo" class="quarto-xref">Figure&nbsp;1</a>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{#fig-demo .carousel caption="A referenceable carousel."}</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="in">![](img/one.png)</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="in">![](img/two.png)</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="in">![](img/one.jpg)</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="in">![](img/two.jpg)</span></span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="fig-demo" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -423,10 +424,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="easycarousel__viewport" tabindex="0">
 <div class="easycarousel__container">
 <div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 2">
-<img src="img/one.png" class="img-fluid figure-img">
+<img src="img/one.jpg" class="img-fluid figure-img">
 </div>
 <div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="2 of 2">
-<img src="img/two.png" class="img-fluid figure-img">
+<img src="img/two.jpg" class="img-fluid figure-img">
 </div>
 </div>
 </div>
@@ -524,7 +525,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="even">
 <td><code>height</code></td>
 <td><code>20rem</code></td>
-<td>Viewport height for vertical carousels</td>
+<td>Viewport height for vertical carousels; caps slide image height for horizontal ones</td>
 </tr>
 <tr class="odd">
 <td><code>drag-free</code></td>
@@ -577,6 +578,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li><a href="examples/basic.html" class="btn btn-primary">HTML example</a> with every feature, including executable R cells</li>
 <li><a href="examples/revealjs.html" class="btn btn-primary">RevealJS example</a> with fragment stepping</li>
+</ul>
+</section>
+<section id="photo-credits" class="level2">
+<h2 class="anchored" data-anchor-id="photo-credits">Photo credits</h2>
+<p>Example photos are from <a href="https://unsplash.com">Unsplash</a>:</p>
+<ul>
+<li><a href="https://unsplash.com/@notevilbird">Aleksandr Eremin</a> – <a href="https://unsplash.com/photos/yellow-sunflowers-during-daytime-QfHmrIUN9G0">yellow sunflowers during daytime</a></li>
+<li><a href="https://unsplash.com/@dynastywind">Lyndon Li</a> – <a href="https://unsplash.com/photos/shallow-focus-photography-of-orange-leafed-tree-during-daytime-zrT1tjnxJKQ">shallow focus photography of orange leafed tree during daytime</a></li>
+<li><a href="https://unsplash.com/@jaanus">Jaanus Jagomägi</a> – <a href="https://unsplash.com/photos/aerial-view-of-snow-covered-trees-FFUPFHcp2YU">aerial view of snow covered trees</a></li>
 </ul>
 
 
