@@ -4,14 +4,14 @@
     "href": "examples/revealjs.html#carousel-with-fragments",
     "title": "easycarousel in reveal.js",
     "section": "Carousel with fragments",
-    "text": "Carousel with fragments\nPress next: the carousel steps through its slides before the presentation advances."
+    "text": "Carousel with fragments\nPress next to advance the carousel."
   },
   {
     "objectID": "examples/revealjs.html#without-fragments",
     "href": "examples/revealjs.html#without-fragments",
     "title": "easycarousel in reveal.js",
     "section": "Without fragments",
-    "text": "Without fragments\nfragment=\"false\" opts out; navigate the carousel with its arrows or by dragging:"
+    "text": "Without fragments\nNavigate with arrows or by dragging:"
   },
   {
     "objectID": "examples/revealjs.html#the-end",

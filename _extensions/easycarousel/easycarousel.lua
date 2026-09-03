@@ -37,7 +37,9 @@
 --   align      snap alignment: "center" (default), "start", or "end"
 --   thumbs     "true" for a synced thumbnail strip below the carousel
 --   vertical   "true" for a vertical carousel
---   height     viewport height, required for vertical (default "20rem")
+--   height     viewport height for vertical carousels (default "20rem");
+--              for horizontal carousels, caps slide image height instead
+--              (e.g. to keep reveal.js slides from growing too tall)
 --   drag-free  "true" for momentum scrolling without snapping
 --   lazy       "true" to add loading="lazy" to slide images
 --   effect     "scale", "opacity", or "parallax" scroll effects
@@ -206,6 +208,8 @@ local function build_carousel(slides, attrs, id)
   local style = string.format("--ec-slides: %d; --ec-gap: %s;", opts.slides, gap)
   if opts.vertical then
     style = style .. string.format(" --ec-height: %s;", height)
+  elseif attrs["height"] then
+    style = style .. string.format(" --ec-img-max-height: %s;", height)
   end
 
   local blocks = pandoc.Blocks({})

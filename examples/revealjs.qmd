@@ -5,7 +5,7 @@ format: revealjs
 
 ## Carousel with fragments
 
-Press next: the carousel steps through its slides before the presentation advances.
+Press next to advance the carousel.
 
 ```{.carousel dots="false"}
 ![](../img/one.png)
@@ -15,7 +15,7 @@ Press next: the carousel steps through its slides before the presentation advanc
 
 ## Without fragments
 
-`fragment="false"` opts out; navigate the carousel with its arrows or by dragging:
+Navigate with arrows or by dragging:
 
 ```{.carousel fragment="false" slides="2"}
 ![](../img/one.png)

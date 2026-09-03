@@ -181,7 +181,7 @@ easycarousel:
 | `align`     | `center` | Snap alignment: `center`, `start`, or `end`                  |
 | `thumbs`    | `false`  | Synced, clickable thumbnail strip below the carousel         |
 | `vertical`  | `false`  | Vertical carousel; set the viewport height with `height`     |
-| `height`    | `20rem`  | Viewport height for vertical carousels                       |
+| `height`    | `20rem`  | Viewport height for vertical carousels; caps slide image height for horizontal ones |
 | `drag-free` | `false`  | Momentum scrolling without snapping                          |
 | `effect`    | unset    | Scroll-linked effect: `scale`, `opacity`, or `parallax`      |
 | `lazy`      | `false`  | Add `loading="lazy"` to slide images                         |
