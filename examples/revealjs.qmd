@@ -26,4 +26,4 @@ Navigate with arrows or by dragging:
 
 ## Photo credits
 
-Photos from [Unsplash](https://unsplash.com): [Aleksandr Eremin](https://unsplash.com/@notevilbird), [Lyndon Li](https://unsplash.com/@dynastywind), [Jaanus Jagomägi](https://unsplash.com/@jaanus).
+Photos from [Unsplash](https://unsplash.com): [Aleksandr Eremin](https://unsplash.com/@notevilbird), [Lyndon Li](https://unsplash.com/@dynastywind), [Jaanus Jagomägi](https://unsplash.com/@jaanus), [Ash Amplifies](https://unsplash.com/@ashamplifies).

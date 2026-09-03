@@ -18,7 +18,7 @@
     "href": "examples/revealjs.html#photo-credits",
     "title": "easycarousel in reveal.js",
     "section": "Photo credits",
-    "text": "Photo credits\nPhotos from Unsplash: Aleksandr Eremin, Lyndon Li, Jaanus Jagomägi."
+    "text": "Photo credits\nPhotos from Unsplash: Aleksandr Eremin, Lyndon Li, Jaanus Jagomägi, Ash Amplifies."
   },
   {
     "objectID": "index.html",
@@ -81,7 +81,7 @@
     "href": "index.html#photo-credits",
     "title": "easycarousel",
     "section": "Photo credits",
-    "text": "Photo credits\nExample photos are from Unsplash:\n\nAleksandr Eremin – yellow sunflowers during daytime\nLyndon Li – shallow focus photography of orange leafed tree during daytime\nJaanus Jagomägi – aerial view of snow covered trees"
+    "text": "Photo credits\nExample photos are from Unsplash:\n\nAleksandr Eremin – yellow sunflowers during daytime\nLyndon Li – shallow focus photography of orange leafed tree during daytime\nJaanus Jagomägi – aerial view of snow covered trees\nAsh Amplifies – green leafed plant\nArno Smit – low angle photo of cherry blossoms tree"
   },
   {
     "objectID": "examples/basic.html",
@@ -165,6 +165,6 @@
     "href": "examples/basic.html#photo-credits",
     "title": "HTML examples",
     "section": "Photo credits",
-    "text": "Photo credits\nPhotos from Unsplash: Aleksandr Eremin, Lyndon Li, Jaanus Jagomägi."
+    "text": "Photo credits\nPhotos from Unsplash: Aleksandr Eremin, Lyndon Li, Jaanus Jagomägi, Ash Amplifies, Arno Smit."
   }
 ]

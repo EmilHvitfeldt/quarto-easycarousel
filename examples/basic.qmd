@@ -117,4 +117,4 @@ A carousel with an id like `#fig-gallery` and a `caption` becomes a referenceabl
 
 ## Photo credits
 
-Photos from [Unsplash](https://unsplash.com): [Aleksandr Eremin](https://unsplash.com/@notevilbird), [Lyndon Li](https://unsplash.com/@dynastywind), [Jaanus Jagomägi](https://unsplash.com/@jaanus).
+Photos from [Unsplash](https://unsplash.com): [Aleksandr Eremin](https://unsplash.com/@notevilbird), [Lyndon Li](https://unsplash.com/@dynastywind), [Jaanus Jagomägi](https://unsplash.com/@jaanus), [Ash Amplifies](https://unsplash.com/@ashamplifies), [Arno Smit](https://unsplash.com/@_entreprenerd).
