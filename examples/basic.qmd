@@ -87,9 +87,21 @@ With a paragraph of text below the heading.
 
 ## Scroll effects
 
-`effect="scale"` (also available: `opacity`, `parallax`):
+`effect="scale"` (also available: `opacity`, `parallax`, `coverflow`):
 
 ```{.carousel effect="scale" slides="2" align="center" dots="false"}
+![](../img/one.jpg)
+![](../img/two.jpg)
+![](../img/three.jpg)
+![](../img/four.jpg)
+![](../img/five.jpg)
+```
+
+## Coverflow
+
+`effect="coverflow"` puts the slides in a 3D stack:
+
+```{.carousel effect="coverflow" loop="false"}
 ![](../img/one.jpg)
 ![](../img/two.jpg)
 ![](../img/three.jpg)

@@ -23,5 +23,6 @@ jobs:
           grep -q "easycarousel__viewport" "$html"
           grep -q "easycarousel__slide--content" "$html"
           grep -q "easycarousel-compare" "$html"
+          grep -q "easycarousel--coverflow" "$html"
           grep -q "data-options" "$html"
           grep -qE 'Figure&nbsp;1|Figure 1' "$html"

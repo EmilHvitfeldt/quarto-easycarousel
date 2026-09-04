@@ -70,7 +70,7 @@ attributes:
       description: "Momentum scrolling without snapping."
     effect:
       type: string
-      enum: [scale, opacity, parallax]
+      enum: [scale, opacity, parallax, coverflow]
       description: "Scroll-linked visual effect."
     lazy:
       type: boolean

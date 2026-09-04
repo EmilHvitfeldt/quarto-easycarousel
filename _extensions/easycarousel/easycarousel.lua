@@ -42,7 +42,8 @@
 --              (e.g. to keep reveal.js slides from growing too tall)
 --   drag-free  "true" for momentum scrolling without snapping
 --   lazy       "true" to add loading="lazy" to slide images
---   effect     "scale", "opacity", or "parallax" scroll effects
+--   effect     "scale", "opacity", "parallax", or "coverflow" (a 3D stack
+--              where neighbouring slides recede behind the active one)
 --   lightbox   "true" to make slide images open in Quarto's lightbox
 --   caption    figure caption; with an id like #fig-x enables crossrefs
 --   compare    "true" + exactly 2 images = a before/after comparison slider
@@ -212,6 +213,14 @@ local function build_carousel(slides, attrs, id)
     style = style .. string.format(" --ec-img-max-height: %s;", height)
   end
 
+  local variant = ""
+  if opts.vertical then
+    variant = variant .. " easycarousel--vertical"
+  end
+  if opts.effect == "coverflow" then
+    variant = variant .. " easycarousel--coverflow"
+  end
+
   local blocks = pandoc.Blocks({})
   blocks:insert(pandoc.RawBlock("html", string.format(
     '<div id="%s" class="easycarousel%s" role="region" ' ..
@@ -219,7 +228,7 @@ local function build_carousel(slides, attrs, id)
     '<div class="easycarousel__viewport" tabindex="0">\n' ..
     '<div class="easycarousel__container">',
     id,
-    opts.vertical and " easycarousel--vertical" or "",
+    variant,
     quarto.json.encode(opts):gsub('"', "&quot;"),
     style)))
 

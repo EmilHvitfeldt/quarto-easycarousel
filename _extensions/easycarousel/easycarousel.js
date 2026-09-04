@@ -127,14 +127,66 @@
     });
   }
 
-  /* scroll-linked effects: scale, opacity, parallax */
+  /* how many slides to either side of the active one stay visible in the
+     coverflow stack; past this the card is faded out */
+  var COVERFLOW_VISIBILITY = 3;
+
+  /* 3D coverflow: distance from the active slide, measured in slides, drives
+     one transform (rotate + squash + push back + pull toward the middle) plus
+     a blur ramp, so the stack recedes behind the active card. Lengths are
+     derived from the slide width, keeping the look size-independent. */
+  function coverflow(slide, distance, perspective) {
+    var abs = Math.min(Math.abs(distance), COVERFLOW_VISIBILITY);
+    var dir = Math.sign(distance);
+    var ramp = abs / 3;
+    var width = slide.offsetWidth || 1;
+
+    // pushing the card back also shrinks it by this factor once the viewport's
+    // perspective is applied
+    var depth = ramp * width * 1.3;
+    var shrink = perspective / (perspective + depth);
+    // slides sit a full width apart in the flex track, so translateX has to
+    // undo that layout offset before placing the card where we want it: a
+    // compressed fan, so further cards stack up rather than march off-screen
+    var target = dir * width * 0.5 * Math.pow(abs, 0.4);
+    var shift = target / shrink - distance * width;
+
+    slide.style.transform =
+      "translateX(" + shift.toFixed(2) + "px) " +
+      "rotateY(" + (-distance / 3 * 50).toFixed(3) + "deg) " +
+      "scaleY(" + (1 - ramp * 0.15).toFixed(4) + ") " +
+      "translateZ(" + (-depth).toFixed(2) + "px)";
+    slide.style.filter =
+      "blur(" + (ramp * width * 0.02).toFixed(2) + "px) " +
+      "brightness(" + (1 - ramp * 0.35).toFixed(3) + ") " +
+      "drop-shadow(0 " + (2 + ramp * 6).toFixed(1) + "px " +
+      (6 + ramp * 12).toFixed(1) + "px rgba(0, 0, 0, 0.35))";
+    slide.style.opacity = abs >= COVERFLOW_VISIBILITY ? "0" : "1";
+    slide.style.zIndex = String(Math.round(100 - abs * 10));
+    slide.style.pointerEvents = abs < 0.5 ? "auto" : "none";
+    slide.style.setProperty("--ec-active", abs < 0.5 ? "1" : "0");
+  }
+
+  /* scroll-linked effects: scale, opacity, parallax, coverflow */
   function addTween(embla, kind, loop) {
-    var factor = { scale: 3, opacity: 2, parallax: 1 }[kind];
+    var factor = { scale: 3, opacity: 2, parallax: 1, coverflow: 1 }[kind];
+    var perspective = 0;
+
+    // keep the vanishing point proportional to the card, so the effect looks
+    // the same at every carousel size
+    function setPerspective() {
+      var first = embla.slideNodes()[0];
+      perspective = (first ? first.offsetWidth : 500) * 1.4;
+      embla.rootNode().style.perspective = perspective.toFixed(2) + "px";
+    }
 
     function apply() {
       var progress = embla.scrollProgress();
       var snaps = embla.scrollSnapList();
       var slides = embla.slideNodes();
+      // snaps are evenly spaced, so a progress delta converts to a distance
+      // measured in slides
+      var step = snaps.length > 1 ? Math.abs(snaps[1] - snaps[0]) : 1;
       snaps.forEach(function (snap, i) {
         var diff = snap - progress;
         if (loop) {
@@ -145,7 +197,9 @@
         var t = Math.max(0, 1 - Math.abs(diff) * factor);
         var slide = slides[i];
         if (!slide) return;
-        if (kind === "scale") {
+        if (kind === "coverflow") {
+          coverflow(slide, step ? diff / step : 0, perspective);
+        } else if (kind === "scale") {
           slide.style.transform = "scale(" + (0.85 + 0.15 * t).toFixed(4) + ")";
         } else if (kind === "opacity") {
           slide.style.opacity = (0.25 + 0.75 * t).toFixed(4);
@@ -159,7 +213,11 @@
       });
     }
 
-    embla.on("scroll", apply).on("select", apply).on("reInit", apply);
+    embla.on("scroll", apply).on("select", apply).on("reInit", function () {
+      if (kind === "coverflow") setPerspective();
+      apply();
+    });
+    if (kind === "coverflow") setPerspective();
     apply();
   }
 
@@ -242,9 +300,13 @@
     if (!viewport) return;
     if (printMode) {
       root.classList.add("easycarousel--print");
+      root.classList.remove("easycarousel--coverflow");
       return;
     }
     var opts = JSON.parse(root.dataset.options || "{}");
+    // the coverflow stack is all transform; without it the plain carousel is
+    // the right fallback
+    if (reducedMotion) root.classList.remove("easycarousel--coverflow");
 
     var plugins = [];
     if (opts.autoplay && !reducedMotion) {

@@ -152,6 +152,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#a-grouped-slide" id="toc-a-grouped-slide" class="nav-link" data-scroll-target="#a-grouped-slide">A grouped slide</a></li>
   </ul></li>
   <li><a href="#scroll-effects" id="toc-scroll-effects" class="nav-link" data-scroll-target="#scroll-effects">Scroll effects</a></li>
+  <li><a href="#coverflow" id="toc-coverflow" class="nav-link" data-scroll-target="#coverflow">Coverflow</a></li>
   <li><a href="#cross-references-and-lightbox" id="toc-cross-references-and-lightbox" class="nav-link" data-scroll-target="#cross-references-and-lightbox">Cross-references and lightbox</a></li>
   <li><a href="#beforeafter-comparison" id="toc-beforeafter-comparison" class="nav-link" data-scroll-target="#beforeafter-comparison">Before/after comparison</a></li>
   <li><a href="#photo-credits" id="toc-photo-credits" class="nav-link" data-scroll-target="#photo-credits">Photo credits</a></li>
@@ -347,8 +348,33 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="scroll-effects" class="level2">
 <h2 class="anchored" data-anchor-id="scroll-effects">Scroll effects</h2>
-<p><code>effect="scale"</code> (also available: <code>opacity</code>, <code>parallax</code>):</p>
+<p><code>effect="scale"</code> (also available: <code>opacity</code>, <code>parallax</code>, <code>coverflow</code>):</p>
 <div id="easycarousel-8" class="easycarousel" role="region" aria-roledescription="carousel" data-options="{&quot;align&quot;:&quot;center&quot;,&quot;arrows&quot;:true,&quot;autoplay&quot;:false,&quot;breakpoints&quot;:false,&quot;dots&quot;:false,&quot;dragFree&quot;:false,&quot;effect&quot;:&quot;scale&quot;,&quot;fade&quot;:false,&quot;fragment&quot;:false,&quot;loop&quot;:true,&quot;slides&quot;:2,&quot;thumbs&quot;:false,&quot;vertical&quot;:false}" style="--ec-slides: 2; --ec-gap: 1rem;">
+<div class="easycarousel__viewport" tabindex="0">
+<div class="easycarousel__container">
+<div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 5">
+<img src="../img/one.jpg" class="img-fluid">
+</div>
+<div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="2 of 5">
+<img src="../img/two.jpg" class="img-fluid">
+</div>
+<div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="3 of 5">
+<img src="../img/three.jpg" class="img-fluid">
+</div>
+<div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="4 of 5">
+<img src="../img/four.jpg" class="img-fluid">
+</div>
+<div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="5 of 5">
+<img src="../img/five.jpg" class="img-fluid">
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="coverflow" class="level2">
+<h2 class="anchored" data-anchor-id="coverflow">Coverflow</h2>
+<p><code>effect="coverflow"</code> puts the slides in a 3D stack:</p>
+<div id="easycarousel-9" class="easycarousel easycarousel--coverflow" role="region" aria-roledescription="carousel" data-options="{&quot;align&quot;:&quot;center&quot;,&quot;arrows&quot;:true,&quot;autoplay&quot;:false,&quot;breakpoints&quot;:false,&quot;dots&quot;:true,&quot;dragFree&quot;:false,&quot;effect&quot;:&quot;coverflow&quot;,&quot;fade&quot;:false,&quot;fragment&quot;:false,&quot;loop&quot;:false,&quot;slides&quot;:1,&quot;thumbs&quot;:false,&quot;vertical&quot;:false}" style="--ec-slides: 1; --ec-gap: 1rem;">
 <div class="easycarousel__viewport" tabindex="0">
 <div class="easycarousel__container">
 <div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 5">
@@ -376,7 +402,7 @@ ul.task-list li input[type="checkbox"] {
 <div id="fig-gallery" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-gallery-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div id="easycarousel-9" class="easycarousel" role="region" aria-roledescription="carousel" data-options="{&quot;align&quot;:&quot;center&quot;,&quot;arrows&quot;:true,&quot;autoplay&quot;:false,&quot;breakpoints&quot;:false,&quot;dots&quot;:true,&quot;dragFree&quot;:false,&quot;effect&quot;:false,&quot;fade&quot;:false,&quot;fragment&quot;:false,&quot;loop&quot;:true,&quot;slides&quot;:1,&quot;thumbs&quot;:false,&quot;vertical&quot;:false}" style="--ec-slides: 1; --ec-gap: 1rem;">
+<div id="easycarousel-10" class="easycarousel" role="region" aria-roledescription="carousel" data-options="{&quot;align&quot;:&quot;center&quot;,&quot;arrows&quot;:true,&quot;autoplay&quot;:false,&quot;breakpoints&quot;:false,&quot;dots&quot;:true,&quot;dragFree&quot;:false,&quot;effect&quot;:false,&quot;fade&quot;:false,&quot;fragment&quot;:false,&quot;loop&quot;:true,&quot;slides&quot;:1,&quot;thumbs&quot;:false,&quot;vertical&quot;:false}" style="--ec-slides: 1; --ec-gap: 1rem;">
 <div class="easycarousel__viewport" tabindex="0">
 <div class="easycarousel__container">
 <div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 2">
@@ -398,7 +424,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="beforeafter-comparison" class="level2">
 <h2 class="anchored" data-anchor-id="beforeafter-comparison">Before/after comparison</h2>
 <p><code>compare="true"</code> with exactly two images gives a draggable comparison slider instead of a carousel:</p>
-<div id="easycarousel-10" class="easycarousel-compare" role="group" aria-roledescription="comparison slider">
+<div id="easycarousel-11" class="easycarousel-compare" role="group" aria-roledescription="comparison slider">
 <div class="easycarousel-compare__before">
 <img src="../img/one.jpg" class="img-fluid">
 </div>

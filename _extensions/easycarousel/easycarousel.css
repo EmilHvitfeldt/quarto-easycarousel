@@ -206,6 +206,50 @@
   overflow: hidden;
 }
 
+/* 3D coverflow: the active card sits in front, neighbours recede into a
+   stack. The viewport is inset so those neighbours stay in view, and the
+   per-slide transforms are set from JS. */
+.easycarousel--coverflow {
+  overflow: hidden;
+  padding: 1rem 0;
+}
+
+.easycarousel--coverflow .easycarousel__viewport {
+  overflow: visible;
+  margin: 0 var(--ec-coverflow-inset, 20%);
+  /* JS overrides this with a value proportional to the slide width */
+  perspective: 500px;
+}
+
+.easycarousel--coverflow .easycarousel__container {
+  transform-style: preserve-3d;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.easycarousel--coverflow .easycarousel__slide {
+  padding-left: 0;
+  padding-right: 0;
+  overflow: visible;
+  backface-visibility: hidden;
+  will-change: transform, filter;
+}
+
+/* content slides need a card surface, or there is nothing for the 3D stack to
+   act on; images bring their own */
+.easycarousel--coverflow .easycarousel__slide--content {
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  background-color: var(--bs-body-bg, #fff);
+  border: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+/* text-heavy slides read better when only the active card shows its content */
+.easycarousel--coverflow .easycarousel__slide--content > * {
+  opacity: var(--ec-active, 1);
+  transition: opacity 0.3s ease-out;
+}
+
 /* before/after comparison slider */
 .easycarousel-compare {
   position: relative;

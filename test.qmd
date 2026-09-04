@@ -40,3 +40,11 @@ See @fig-test.
 ![](img/one.jpg)
 ![](img/two.jpg)
 ```
+
+## Coverflow
+
+```{.carousel effect="coverflow" loop="false"}
+![](img/one.jpg)
+![](img/two.jpg)
+![](img/three.jpg)
+```

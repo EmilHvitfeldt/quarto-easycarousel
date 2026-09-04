@@ -123,6 +123,18 @@ Use `slides-sm` / `-md` / `-lg` / `-xl` to change the count responsively by view
 ![](img/four.jpg)
 ```
 
+### Coverflow
+
+`effect="coverflow"` stacks the slides in 3D, with the neighbours rotated, blurred, and pushed back behind the active one:
+
+```{.carousel effect="coverflow" loop="false"}
+![](img/one.jpg)
+![](img/two.jpg)
+![](img/three.jpg)
+![](img/four.jpg)
+![](img/five.jpg)
+```
+
 ### Before/after comparison
 
 `compare="true"` with exactly two images gives a draggable comparison slider instead of a carousel:
@@ -183,7 +195,7 @@ easycarousel:
 | `vertical`  | `false`  | Vertical carousel; set the viewport height with `height`     |
 | `height`    | `20rem`  | Viewport height for vertical carousels; caps slide image height for horizontal ones |
 | `drag-free` | `false`  | Momentum scrolling without snapping                          |
-| `effect`    | unset    | Scroll-linked effect: `scale`, `opacity`, or `parallax`      |
+| `effect`    | unset    | Scroll-linked effect: `scale`, `opacity`, `parallax`, or `coverflow` |
 | `lazy`      | `false`  | Add `loading="lazy"` to slide images                         |
 | `lightbox`  | `false`  | Slide images open in Quarto's lightbox                       |
 | `caption`   | unset    | Figure caption (enables crossrefs with a `#fig-` id)         |

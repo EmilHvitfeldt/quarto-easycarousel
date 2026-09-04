@@ -24,6 +24,16 @@ Navigate with arrows or by dragging:
 ![](../img/four.jpg)
 ```
 
+## Coverflow
+
+```{.carousel effect="coverflow" fragment="false" height="55vh"}
+![](../img/one.jpg)
+![](../img/two.jpg)
+![](../img/three.jpg)
+![](../img/four.jpg)
+![](../img/five.jpg)
+```
+
 ## Photo credits
 
 Photos from [Unsplash](https://unsplash.com): [Aleksandr Eremin](https://unsplash.com/@notevilbird), [Lyndon Li](https://unsplash.com/@dynastywind), [Jaanus Jagomägi](https://unsplash.com/@jaanus), [Ash Amplifies](https://unsplash.com/@ashamplifies).

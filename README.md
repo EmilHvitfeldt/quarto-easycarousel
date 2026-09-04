@@ -125,7 +125,7 @@ easycarousel:
 | `vertical`  | `false`  | Vertical carousel; set the viewport height with `height`     |
 | `height`    | `20rem`  | Viewport height for vertical carousels                       |
 | `drag-free` | `false`  | Momentum scrolling without snapping                          |
-| `effect`    | unset    | Scroll-linked effect: `scale`, `opacity`, or `parallax`      |
+| `effect`    | unset    | Scroll-linked effect: `scale`, `opacity`, `parallax`, or `coverflow` |
 | `lazy`      | `false`  | Add `loading="lazy"` to slide images                         |
 | `lightbox`  | `false`  | Slide images open in Quarto's lightbox                       |
 | `caption`   | unset    | Figure caption (enables crossrefs with a `#fig-` id)         |
