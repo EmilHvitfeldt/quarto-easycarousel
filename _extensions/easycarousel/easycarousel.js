@@ -295,6 +295,65 @@
     setPos(50);
   }
 
+  /* Marquees are pure CSS, but the animation only looks seamless while one
+     group is at least as wide as the strip: otherwise the first copy leaves
+     the right edge before the second one gets there, showing a gap. So repeat
+     the items until a group covers the strip. */
+  function initMarquee(root) {
+    if (printMode) {
+      root.classList.add("easycarousel-marquee--print");
+      return;
+    }
+    var groups = root.querySelectorAll(".easycarousel-marquee__group");
+    if (groups.length < 2) return;
+    var items = Array.prototype.slice.call(
+      groups[0].querySelectorAll(".easycarousel-marquee__item"));
+    if (!items.length) return;
+
+    function size() {
+      groups.forEach(function (group) {
+        group.querySelectorAll("[data-ec-repeat]").forEach(function (el) {
+          el.remove();
+        });
+      });
+      var width = groups[0].scrollWidth;
+      if (!width) return;
+      // a little wider than the strip, so rounding never leaves a sliver
+      var copies = Math.ceil((root.clientWidth * 1.05) / width);
+      for (var c = 1; c < copies; c++) {
+        groups.forEach(function (group) {
+          items.forEach(function (item) {
+            var copy = item.cloneNode(true);
+            // the extras are decorative repeats: no duplicate ids, and no
+            // second entry for the same image in the lightbox gallery
+            copy.querySelectorAll("[id]").forEach(function (el) {
+              el.removeAttribute("id");
+            });
+            copy.querySelectorAll(".lightbox").forEach(function (el) {
+              el.classList.remove("lightbox");
+            });
+            copy.setAttribute("aria-hidden", "true");
+            copy.setAttribute("data-ec-repeat", "");
+            group.appendChild(copy);
+          });
+        });
+      }
+    }
+
+    size();
+    // images without dimensions have no width yet at DOMContentLoaded, and
+    // the strip is resized by the window and by reveal.js's own layout, so
+    // measure again whenever either changes
+    window.addEventListener("load", size);
+    var timer;
+    function resize() {
+      clearTimeout(timer);
+      timer = setTimeout(size, 150);
+    }
+    if (window.ResizeObserver) new ResizeObserver(resize).observe(root);
+    else window.addEventListener("resize", resize);
+  }
+
   function init(root) {
     var viewport = root.querySelector(".easycarousel__viewport");
     if (!viewport) return;
@@ -340,6 +399,7 @@
   function initAll() {
     document.querySelectorAll(".easycarousel").forEach(init);
     document.querySelectorAll(".easycarousel-compare").forEach(initCompare);
+    document.querySelectorAll(".easycarousel-marquee").forEach(initMarquee);
   }
 
   if (document.readyState === "loading") {

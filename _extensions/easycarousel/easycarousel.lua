@@ -47,6 +47,13 @@
 --   lightbox   "true" to make slide images open in Quarto's lightbox
 --   caption    figure caption; with an id like #fig-x enables crossrefs
 --   compare    "true" + exactly 2 images = a before/after comparison slider
+--   marquee    "true" for a continuously scrolling strip (a logo ticker):
+--              no arrows, dots, or dragging, just a CSS animation that
+--              never stops. Tuned with these options:
+--   speed      seconds for one full loop of a marquee (default "40s")
+--   direction  marquee scroll direction: "left" (default) or "right"
+--   pause      "false" to keep a marquee scrolling on hover
+--   edges      "false" to drop a marquee's faded left/right edges
 --   fragment   reveal.js only: step through slides as fragments
 --              (default true in reveal.js)
 
@@ -58,7 +65,8 @@ local option_names = {
   "autoplay", "interval", "dots", "indicators", "arrows", "controls",
   "fade", "loop", "wrap", "slides", "slides-sm", "slides-md", "slides-lg",
   "slides-xl", "gap", "align", "thumbs", "vertical", "height", "drag-free",
-  "lazy", "effect", "lightbox", "fragment", "compare"
+  "lazy", "effect", "lightbox", "fragment", "compare", "marquee", "speed",
+  "direction", "pause", "edges"
 }
 
 local function read_meta(meta)
@@ -199,6 +207,71 @@ local function build_compare(images, id)
   return blocks
 end
 
+-- A marquee is a plain CSS animation rather than an Embla carousel: the
+-- slides are emitted twice side by side and the track is translated by half
+-- its width, so the second copy lands exactly where the first started and the
+-- loop is seamless. The duplicate is aria-hidden, since it is the same content.
+local function build_marquee(slides, attrs, id)
+  local gap = attrs["gap"] or "1rem"
+  local height = attrs["height"] or "4rem"
+  local speed = attrs["speed"] or "40s"
+  if tonumber(speed) then
+    speed = speed .. "s"
+  end
+  local lazy = truthy(attrs["lazy"], false)
+  local lightbox = truthy(attrs["lightbox"], false)
+
+  local variant = ""
+  if attrs["direction"] == "right" then
+    variant = variant .. " easycarousel-marquee--reverse"
+  end
+  if truthy(attrs["pause"], true) then
+    variant = variant .. " easycarousel-marquee--pause"
+  end
+  if not truthy(attrs["edges"], true) then
+    variant = variant .. " easycarousel-marquee--no-fade"
+  end
+
+  local blocks = pandoc.Blocks({})
+  blocks:insert(pandoc.RawBlock("html", string.format(
+    '<div id="%s" class="easycarousel-marquee%s" role="group" ' ..
+    'aria-roledescription="scrolling strip" ' ..
+    'style="--ec-gap: %s; --ec-marquee-height: %s; --ec-marquee-speed: %s;">\n' ..
+    '<div class="easycarousel-marquee__track">',
+    id, variant, gap, height, speed)))
+
+  for copy = 1, 2 do
+    blocks:insert(pandoc.RawBlock("html", string.format(
+      '<div class="easycarousel-marquee__group"%s>',
+      copy == 2 and ' aria-hidden="true"' or "")))
+    for _, slide in ipairs(slides) do
+      blocks:insert(pandoc.RawBlock("html",
+        '<div class="easycarousel-marquee__item">'))
+      if slide.image then
+        local img = slide.image:clone()
+        if lazy then
+          img.attributes["loading"] = "lazy"
+        end
+        -- the copy is decorative, so it gets neither an id nor a lightbox
+        -- link that would show up twice in the gallery
+        if copy == 2 then
+          img.identifier = ""
+        elseif lightbox then
+          img.classes:insert("lightbox")
+        end
+        blocks:insert(pandoc.Plain({ img }))
+      else
+        blocks:insert(slide.block:clone())
+      end
+      blocks:insert(pandoc.RawBlock("html", '</div>'))
+    end
+    blocks:insert(pandoc.RawBlock("html", '</div>'))
+  end
+
+  blocks:insert(pandoc.RawBlock("html", '</div>\n</div>'))
+  return blocks
+end
+
 local function build_carousel(slides, attrs, id)
   local opts = build_options(attrs)
   local gap = attrs["gap"] or "1rem"
@@ -304,7 +377,9 @@ local function render(blocks, attrs, identifier)
         table.insert(images, slide.image)
       end
     end
-    if truthy(attrs["compare"], false) and #images == 2 then
+    if truthy(attrs["marquee"], false) then
+      result = build_marquee(slides, attrs, id)
+    elseif truthy(attrs["compare"], false) and #images == 2 then
       result = build_compare(images, id)
     else
       result = build_carousel(slides, attrs, id)

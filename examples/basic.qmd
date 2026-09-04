@@ -127,6 +127,28 @@ A carousel with an id like `#fig-gallery` and a `caption` becomes a referenceabl
 ![](../img/four.jpg)
 ```
 
+## Marquee
+
+`marquee="true"` scrolls the slides by itself in a seamless loop, with no controls to click. Hovering pauses it:
+
+```{.carousel marquee="true" height="5rem" speed="25s"}
+![](../img/one.jpg)
+![](../img/two.jpg)
+![](../img/three.jpg)
+![](../img/four.jpg)
+![](../img/five.jpg)
+```
+
+The same slides scrolling the other way, faster, without the faded edges:
+
+```{.carousel marquee="true" height="4rem" speed="15s" direction="right" edges="false"}
+![](../img/one.jpg)
+![](../img/two.jpg)
+![](../img/three.jpg)
+![](../img/four.jpg)
+![](../img/five.jpg)
+```
+
 ## Photo credits
 
 Photos from [Unsplash](https://unsplash.com): [Aleksandr Eremin](https://unsplash.com/@notevilbird), [Lyndon Li](https://unsplash.com/@dynastywind), [Jaanus Jagomägi](https://unsplash.com/@jaanus), [Ash Amplifies](https://unsplash.com/@ashamplifies), [Arno Smit](https://unsplash.com/@_entreprenerd).

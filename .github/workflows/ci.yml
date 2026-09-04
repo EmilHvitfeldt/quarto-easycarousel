@@ -24,5 +24,8 @@ jobs:
           grep -q "easycarousel__slide--content" "$html"
           grep -q "easycarousel-compare" "$html"
           grep -q "easycarousel--coverflow" "$html"
+          grep -q "easycarousel-marquee__track" "$html"
+          # the marquee duplicates its slides, so the loop is seamless
+          test "$(grep -c "easycarousel-marquee__group" "$html")" -ge 2
           grep -q "data-options" "$html"
           grep -qE 'Figure&nbsp;1|Figure 1' "$html"

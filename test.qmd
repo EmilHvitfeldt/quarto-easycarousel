@@ -48,3 +48,10 @@ See @fig-test.
 ![](img/two.jpg)
 ![](img/three.jpg)
 ```
+
+## Marquee
+
+```{.carousel marquee="true" speed="20s"}
+![](img/one.jpg)
+![](img/two.jpg)
+```

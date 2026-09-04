@@ -87,6 +87,27 @@ attributes:
       type: boolean
       default: false
       description: "Before/after comparison slider (requires exactly two images)."
+    marquee:
+      type: boolean
+      default: false
+      description: "Continuously scrolling strip (a logo ticker) instead of a carousel."
+    speed:
+      type: string
+      default: 40s
+      description: "Seconds for one full loop of a marquee."
+    direction:
+      type: string
+      enum: [left, right]
+      default: left
+      description: "Marquee scroll direction."
+    pause:
+      type: boolean
+      default: true
+      description: "Pause a marquee while the pointer is over it."
+    edges:
+      type: boolean
+      default: true
+      description: "Fade out a marquee's left and right edges."
     fragment:
       type: boolean
       description: "reveal.js only: step through slides as fragments (default true)."

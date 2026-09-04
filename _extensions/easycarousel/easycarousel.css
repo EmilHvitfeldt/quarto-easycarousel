@@ -250,6 +250,113 @@
   transition: opacity 0.3s ease-out;
 }
 
+/* marquee: a strip that scrolls forever. The slides are in the document
+   twice; translating the track by half its width lands copy two where copy
+   one began, so the animation restarts invisibly. */
+.easycarousel-marquee {
+  position: relative;
+  overflow: hidden;
+  margin: 1rem 0;
+  /* fade the edges with a mask rather than a gradient overlay, so it works on
+     any page background, light or dark */
+  -webkit-mask-image: linear-gradient(to right, transparent,
+    #000 var(--ec-marquee-fade, 8%),
+    #000 calc(100% - var(--ec-marquee-fade, 8%)), transparent);
+  mask-image: linear-gradient(to right, transparent,
+    #000 var(--ec-marquee-fade, 8%),
+    #000 calc(100% - var(--ec-marquee-fade, 8%)), transparent);
+}
+
+.easycarousel-marquee--no-fade {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.easycarousel-marquee *,
+.easycarousel-marquee *::before,
+.easycarousel-marquee *::after {
+  box-sizing: border-box;
+}
+
+.easycarousel-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: ec-marquee var(--ec-marquee-speed, 40s) linear infinite;
+}
+
+.easycarousel-marquee--reverse .easycarousel-marquee__track {
+  animation-direction: reverse;
+}
+
+/* let readers stop the strip to look at something, by hovering or by tabbing
+   into a link inside it */
+.easycarousel-marquee--pause:hover .easycarousel-marquee__track,
+.easycarousel-marquee__track:focus-within {
+  animation-play-state: paused;
+}
+
+.easycarousel-marquee__group {
+  display: flex;
+  flex: 0 0 auto;
+}
+
+.easycarousel-marquee__item {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  padding: 0 calc(var(--ec-gap, 1rem) / 2);
+}
+
+.easycarousel-marquee__item img {
+  display: block;
+  /* the height drives the size; width follows, so undo Quarto's .img-fluid */
+  width: auto;
+  max-width: none;
+  height: var(--ec-marquee-height, 4rem);
+  margin: 0;
+  object-fit: contain;
+}
+
+.easycarousel-marquee__item p {
+  margin: 0;
+}
+
+@keyframes ec-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* reveal.js PDF export: no animation to capture, so wrap the first copy into
+   rows and drop the duplicate */
+.easycarousel-marquee--print {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.easycarousel-marquee--print .easycarousel-marquee__track {
+  animation: none;
+  width: auto;
+}
+
+.easycarousel-marquee--print .easycarousel-marquee__group {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--ec-gap, 1rem);
+}
+
+.easycarousel-marquee--print .easycarousel-marquee__group[aria-hidden] {
+  display: none;
+}
+
+.reveal .easycarousel-marquee__item img {
+  max-width: none;
+  margin: 0;
+}
+
 /* before/after comparison slider */
 .easycarousel-compare {
   position: relative;
@@ -358,5 +465,10 @@
 @media (prefers-reduced-motion: reduce) {
   .easycarousel__container {
     scroll-behavior: auto;
+  }
+
+  /* an endlessly moving strip is exactly what this setting asks us to stop */
+  .easycarousel-marquee__track {
+    animation: none;
   }
 }

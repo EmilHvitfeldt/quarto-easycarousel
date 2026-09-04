@@ -96,6 +96,20 @@ As seen in @fig-gallery ...
 ```
 ````
 
+### Marquee
+
+`marquee="true"` gives a strip that scrolls by itself, the way logo tickers do, with no arrows or dots. The slides are laid out twice so the loop is seamless, and hovering pauses it:
+
+````markdown
+```{.carousel marquee="true" height="5rem" speed="25s"}
+![](logo-one.png)
+![](logo-two.png)
+![](logo-three.png)
+```
+````
+
+`direction="right"` reverses it, `pause="false"` keeps it moving under the pointer, and `edges="false"` drops the faded edges.
+
 ### reveal.js
 
 Works in `format: revealjs` out of the box. Carousels participate in fragment navigation by default: pressing next steps through the carousel's slides before the presentation advances. Opt out per carousel with `fragment="false"`. In reveal's PDF export mode (`?print-pdf`) each carousel renders as a static grid of all its slides, so handouts don't lose content.
@@ -130,6 +144,11 @@ easycarousel:
 | `lightbox`  | `false`  | Slide images open in Quarto's lightbox                       |
 | `caption`   | unset    | Figure caption (enables crossrefs with a `#fig-` id)         |
 | `compare`   | `false`  | Before/after slider (requires exactly two images)            |
+| `marquee`   | `false`  | Continuously scrolling strip instead of a carousel           |
+| `speed`     | `40s`    | Seconds for one full loop of a marquee                       |
+| `direction` | `left`   | Marquee scroll direction: `left` or `right`                  |
+| `pause`     | `true`   | Pause a marquee while the pointer is over it                 |
+| `edges`     | `true`   | Fade out a marquee's left and right edges                    |
 | `fragment`  | reveal.js: `true` | Step through slides as reveal.js fragments          |
 
 ## Accessibility

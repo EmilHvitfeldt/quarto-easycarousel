@@ -144,6 +144,20 @@ Use `slides-sm` / `-md` / `-lg` / `-xl` to change the count responsively by view
 ![](img/four.jpg)
 ```
 
+### Marquee
+
+`marquee="true"` swaps the carousel for a strip that scrolls by itself, the way logo tickers do. There is nothing to click: the slides are laid out twice and animated in a seamless loop, which pauses when you hover over it.
+
+```{.carousel marquee="true" height="5rem" speed="25s"}
+![](img/one.jpg)
+![](img/two.jpg)
+![](img/three.jpg)
+![](img/four.jpg)
+![](img/five.jpg)
+```
+
+Use `speed` for the loop duration, `direction="right"` to reverse it, `pause="false"` to keep it moving under the pointer, and `edges="false"` to drop the faded edges.
+
 ### Cross-references
 
 Give the block an id starting with `fig-` and a `caption`, and reference it like any figure, e.g. @fig-demo:
@@ -200,6 +214,11 @@ easycarousel:
 | `lightbox`  | `false`  | Slide images open in Quarto's lightbox                       |
 | `caption`   | unset    | Figure caption (enables crossrefs with a `#fig-` id)         |
 | `compare`   | `false`  | Before/after slider (requires exactly two images)            |
+| `marquee`   | `false`  | Continuously scrolling strip instead of a carousel           |
+| `speed`     | `40s`    | Seconds for one full loop of a marquee                       |
+| `direction` | `left`   | Marquee scroll direction: `left` or `right`                  |
+| `pause`     | `true`   | Pause a marquee while the pointer is over it                 |
+| `edges`     | `true`   | Fade out a marquee's left and right edges                    |
 | `fragment`  | reveal.js: `true` | Step through slides as reveal.js fragments          |
 
 ## Accessibility

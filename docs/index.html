@@ -188,6 +188,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#scroll-effects" id="toc-scroll-effects" class="nav-link" data-scroll-target="#scroll-effects">Scroll effects</a></li>
   <li><a href="#coverflow" id="toc-coverflow" class="nav-link" data-scroll-target="#coverflow">Coverflow</a></li>
   <li><a href="#beforeafter-comparison" id="toc-beforeafter-comparison" class="nav-link" data-scroll-target="#beforeafter-comparison">Before/after comparison</a></li>
+  <li><a href="#marquee" id="toc-marquee" class="nav-link" data-scroll-target="#marquee">Marquee</a></li>
   <li><a href="#cross-references" id="toc-cross-references" class="nav-link" data-scroll-target="#cross-references">Cross-references</a></li>
   <li><a href="#reveal.js-with-fragments" id="toc-reveal.js-with-fragments" class="nav-link" data-scroll-target="#reveal.js-with-fragments">reveal.js with fragments</a></li>
   </ul></li>
@@ -436,6 +437,49 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
+<section id="marquee" class="level3">
+<h3 class="anchored" data-anchor-id="marquee">Marquee</h3>
+<p><code>marquee="true"</code> swaps the carousel for a strip that scrolls by itself, the way logo tickers do. There is nothing to click: the slides are laid out twice and animated in a seamless loop, which pauses when you hover over it.</p>
+<div id="easycarousel-9" class="easycarousel-marquee easycarousel-marquee--pause" role="group" aria-roledescription="scrolling strip" style="--ec-gap: 1rem; --ec-marquee-height: 5rem; --ec-marquee-speed: 25s;">
+<div class="easycarousel-marquee__track">
+<div class="easycarousel-marquee__group">
+<div class="easycarousel-marquee__item">
+<img src="img/one.jpg" class="img-fluid">
+</div>
+<div class="easycarousel-marquee__item">
+<img src="img/two.jpg" class="img-fluid">
+</div>
+<div class="easycarousel-marquee__item">
+<img src="img/three.jpg" class="img-fluid">
+</div>
+<div class="easycarousel-marquee__item">
+<img src="img/four.jpg" class="img-fluid">
+</div>
+<div class="easycarousel-marquee__item">
+<img src="img/five.jpg" class="img-fluid">
+</div>
+</div>
+<div class="easycarousel-marquee__group" aria-hidden="true">
+<div class="easycarousel-marquee__item">
+<img src="img/one.jpg" class="img-fluid">
+</div>
+<div class="easycarousel-marquee__item">
+<img src="img/two.jpg" class="img-fluid">
+</div>
+<div class="easycarousel-marquee__item">
+<img src="img/three.jpg" class="img-fluid">
+</div>
+<div class="easycarousel-marquee__item">
+<img src="img/four.jpg" class="img-fluid">
+</div>
+<div class="easycarousel-marquee__item">
+<img src="img/five.jpg" class="img-fluid">
+</div>
+</div>
+</div>
+</div>
+<p>Use <code>speed</code> for the loop duration, <code>direction="right"</code> to reverse it, <code>pause="false"</code> to keep it moving under the pointer, and <code>edges="false"</code> to drop the faded edges.</p>
+</section>
 <section id="cross-references" class="level3">
 <h3 class="anchored" data-anchor-id="cross-references">Cross-references</h3>
 <p>Give the block an id starting with <code>fig-</code> and a <code>caption</code>, and reference it like any figure, e.g. <a href="#fig-demo" class="quarto-xref">Figure&nbsp;1</a>:</p>
@@ -446,7 +490,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="fig-demo" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-demo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div id="easycarousel-9" class="easycarousel" role="region" aria-roledescription="carousel" data-options="{&quot;align&quot;:&quot;center&quot;,&quot;arrows&quot;:true,&quot;autoplay&quot;:false,&quot;breakpoints&quot;:false,&quot;dots&quot;:true,&quot;dragFree&quot;:false,&quot;effect&quot;:false,&quot;fade&quot;:false,&quot;fragment&quot;:false,&quot;loop&quot;:true,&quot;slides&quot;:1,&quot;thumbs&quot;:false,&quot;vertical&quot;:false}" style="--ec-slides: 1; --ec-gap: 1rem;">
+<div id="easycarousel-10" class="easycarousel" role="region" aria-roledescription="carousel" data-options="{&quot;align&quot;:&quot;center&quot;,&quot;arrows&quot;:true,&quot;autoplay&quot;:false,&quot;breakpoints&quot;:false,&quot;dots&quot;:true,&quot;dragFree&quot;:false,&quot;effect&quot;:false,&quot;fade&quot;:false,&quot;fragment&quot;:false,&quot;loop&quot;:true,&quot;slides&quot;:1,&quot;thumbs&quot;:false,&quot;vertical&quot;:false}" style="--ec-slides: 1; --ec-gap: 1rem;">
 <div class="easycarousel__viewport" tabindex="0">
 <div class="easycarousel__container">
 <div class="easycarousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 2">
@@ -584,6 +628,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>Before/after slider (requires exactly two images)</td>
 </tr>
 <tr class="odd">
+<td><code>marquee</code></td>
+<td><code>false</code></td>
+<td>Continuously scrolling strip instead of a carousel</td>
+</tr>
+<tr class="even">
+<td><code>speed</code></td>
+<td><code>40s</code></td>
+<td>Seconds for one full loop of a marquee</td>
+</tr>
+<tr class="odd">
+<td><code>direction</code></td>
+<td><code>left</code></td>
+<td>Marquee scroll direction: <code>left</code> or <code>right</code></td>
+</tr>
+<tr class="even">
+<td><code>pause</code></td>
+<td><code>true</code></td>
+<td>Pause a marquee while the pointer is over it</td>
+</tr>
+<tr class="odd">
+<td><code>edges</code></td>
+<td><code>true</code></td>
+<td>Fade out a marquee’s left and right edges</td>
+</tr>
+<tr class="even">
 <td><code>fragment</code></td>
 <td>reveal.js: <code>true</code></td>
 <td>Step through slides as reveal.js fragments</td>
